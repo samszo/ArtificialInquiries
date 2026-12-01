@@ -1,1 +1,5 @@
 # ArtificialInquiries
+
+
+key_identity=wZ1fJGPO6jTf2RlNtWypHnPj80nxVheI
+key_credential=CunRNH2koqqPsyMwjMPUCRpxlfrK4iv2

@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyse des enquêtes</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .hbar{display:grid;grid-template-columns:minmax(110px,170px) 1fr 36px;gap:8px;align-items:center;font-size:.88rem;padding:3px 0}
+  .hbar .track{height:12px}
+  .hbar .track i{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0;min-width:2px}
+  .hbar b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .stack{display:flex;gap:2px;height:12px;border-radius:4px;overflow:hidden;min-width:120px}
+  .stack i{display:block;height:100%}
+  .q1{background:rgba(var(--heat),1)} .q2{background:rgba(var(--heat),.65)} .q3{background:rgba(var(--heat),.4)} .q4{background:rgba(var(--heat),.2)} .q0{background:var(--line)}
+  .s-full{background:var(--accent)} .s-empty{background:var(--line)}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--muted);margin:6px 0 10px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
+  .timeline{display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:1px solid var(--line);padding-top:8px}
+  .timeline div{flex:1;display:flex;flex-direction:column-reverse;gap:2px;height:100%}
+  .timeline div i{display:block}
+  .timeline div i:last-child{border-radius:4px 4px 0 0}
+  .tl-axis{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-top:4px}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+  .two h3,.card h3{font-size:.95rem;margin:0 0 8px}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .gallery figure{margin:0;font-size:.8rem;color:var(--muted)}
+  .gallery img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:8px;border:1px solid var(--line);background:#fff}
+  blockquote{margin:0 0 10px;padding:6px 12px;border-left:3px solid var(--accent);font-size:.9rem}
+  blockquote cite{display:block;color:var(--muted);font-size:.78rem;font-style:normal;margin-top:2px}
+  details summary{cursor:pointer}
+  ul.tree{margin:6px 0 0;padding-left:18px;font-size:.82rem}
+  .flag{display:inline-block;font-size:.72rem;padding:0 6px;border-radius:99px;margin:1px 2px 1px 0;border:1px solid var(--warn);color:var(--warn);white-space:nowrap}
+  .flag.err{border-color:var(--err);color:var(--err)}
+  .controls label{display:inline-flex;align-items:center;gap:6px;font-size:.9rem}
+  #tip{position:fixed;pointer-events:none;z-index:10;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.8rem;box-shadow:0 4px 14px rgba(0,0,0,.15);max-width:300px;display:none;white-space:pre-line}
+  #tip b{font-size:.95rem}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Analyse des enquêtes Omeka S</h1>
+  <nav class="nav"><a href="../comparaison-vocabulaires/">Vocabulaires</a> · <a href="../comparaison-templates/">Modèles de ressources</a> · <a href="../analyse-evaluations/">Évaluations</a> · <a href="../analyse-issues/">Issues</a> · <b>Enquêtes</b></nav>
+  <p class="lead">Ressources de la classe <code>artinq:Enquete</code> de la <a id="apiLink" target="_blank" rel="noopener">base commune</a>, avec ce qui leur est rattaché : participant, passations, réponses, tâches, conversations… L'API n'autorise pas les requêtes depuis une autre page web : les données viennent d'un instantané produit par <code>generer_enquetes.py</code>.</p>
+  <div class="controls">
+    <label><input type="checkbox" id="optEmpty"> Masquer les enquêtes vides</label>
+    <label><input type="checkbox" id="optDup" checked> Ignorer les doublons</label>
+  </div>
+  <div id="log">Chargement…</div>
+  <div class="stats" id="stats"></div>
+</header>
+<main>
+  <h2>Par exercice</h2>
+  <p class="muted">L'exercice est celui que désignent les ressources rattachées (<code>artinq:porteSur</code>). Une enquête sans contenu rattaché reste « non déterminé ».</p>
+  <div class="card scroll"><table id="byEx"></table></div>
+
+  <div class="two">
+    <div>
+      <h2>Modes de connexion</h2>
+      <p class="muted">Service d'authentification du participant de chaque enquête.</p>
+      <div class="card" id="auth"></div>
+    </div>
+    <div>
+      <h2>Chronologie</h2>
+      <p class="muted">Enquêtes créées par jour.</p>
+      <div class="legend"><span><i class="s-full"></i>Avec contenu</span><span><i class="s-empty"></i>Vide</span></div>
+      <div class="card"><div class="timeline" id="timeline"></div><div class="tl-axis" id="tlaxis"></div></div>
+    </div>
+  </div>
+
+  <h2>Ce que contiennent les enquêtes</h2>
+  <p class="muted">Ressources rattachées aux enquêtes, par classe (les exercices, questions et participants partagés ne sont pas comptés).</p>
+  <div class="card scroll"><table id="classes"></table></div>
+
+  <h2>Tâches déclarées</h2>
+  <p class="muted">Réponses des ressources qui décrivent une tâche (fréquence, appréciation, procrastination, niveau d'expertise, temps nécessaire).</p>
+  <div class="card"><div class="kv" id="tasks"></div></div>
+
+  <h2>Dessins</h2>
+  <div class="card"><div class="gallery" id="drawings"></div></div>
+
+  <h2>Textes et réflexions</h2>
+  <div class="card" id="texts"></div>
+
+  <h2>Conversations et lancers de dé</h2>
+  <div class="two">
+    <div class="card"><h3>Catégories de conversations</h3><div id="convCat"></div></div>
+    <div class="card"><h3>Lancers de dé</h3><div id="dice"></div></div>
+  </div>
+
+  <h2>Qualité des enquêtes</h2>
+  <p class="muted">Points à vérifier dans chaque enquête.</p>
+  <div class="card scroll"><table id="quality"></table></div>
+
+  <h2>Liste des enquêtes</h2>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Rechercher…" size="26">
+    <select id="fEx"><option value="">Tous les exercices</option></select>
+    <span class="muted" id="count"></span>
+  </div>
+  <div class="card scroll"><table id="list"></table></div>
+</main>
+<footer>Instantané généré le <span id="gen">—</span> par <code>generer_enquetes.py</code> — relancer <code>python3 generer_enquetes.py</code> dans ce dossier pour mettre à jour. Les adresses e-mail des comptes sont masquées.</footer>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct = (n,d) => d ? Math.round(100*n/d) : 0;
+const mean = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
+const frDate = iso => iso ? new Date(iso).toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"}) : "—";
+const frDT = iso => iso ? new Date(iso).toLocaleString("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}) : "—";
+const mask = s => String(s||"").replace(/([^\s@]{1,3})[^\s@]*@([^\s]+)/g,"$1…@$2");
+// Classes partagées par toutes les enquêtes : on ne les compte pas comme contenu
+const SHARED = new Set(["artinq:Exercice","artinq:Question","artinq:Participant","artinq:Enquete","artinq:LLM"]);
+const CLASS_LABEL = {"artinq:Passation":"Passation","artinq:Tache":"Tâche","artinq:Conversation":"Conversation","artinq:CategorieTache":"Catégorie de tâche",
+  "artinq:De":"Lancer de dé","artinq:ReponseDessin":"Réponse dessin","artinq:ReponseTexte":"Réponse texte","artinq:Historique":"Historique",
+  "artinq:ConversationMarquante":"Conversation marquante","artinq:Reflexion":"Réflexion","artinq:OeuvreExemplaire":"Œuvre exemplaire",
+  "artinq:LLM":"LLM","artinq:Trait":"Trait", "null":"(sans classe)"};
+const cl = c => CLASS_LABEL[String(c)] || String(c).replace(/^artinq:/,"");
+const AUTH_ORDER = ["CAS Paris 8","GitHub","Google","Omeka S","Identifiant anonyme","Non renseigné"];
+
+let D, N, E = [], EX = {};
+
+fetch("enquetes.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{D=d; prepare(); render();})
+  .catch(e=>$("log").innerHTML=`<span class="err-msg">Impossible de lire enquetes.json : ${esc(e.message)} — lancer <code>python3 generer_enquetes.py</code>.</span>`);
+$("optEmpty").onchange = $("optDup").onchange = render;
+$("q").oninput = $("fEx").onchange = renderList;
+
+const vals = (n,k) => (n?.values?.[k]||[]);
+const val = (n,k) => vals(n,k).map(v=>v.v ?? v.t ?? v.u).find(x=>x!=null && String(x).trim()!=="");
+const refs = n => Object.entries(n.values||{}).flatMap(([k,vs])=>vs.filter(v=>v.r).map(v=>({k,r:v.r,t:v.t})));
+
+function authOf(p){
+  if(!p) return "Non renseigné";
+  const s=(val(p,"foaf:accountServiceHomepage")||p.title||"").toLowerCase();
+  if(/cas/.test(s)) return "CAS Paris 8";
+  if(/github/.test(s)) return "GitHub";
+  if(/google/.test(s)) return "Google";
+  if(/omeka/.test(s)) return "Omeka S";
+  if(val(p,"artinq:identifiant")||/^participant /i.test(p.title)) return "Identifiant anonyme";
+  return "Non renseigné";
+}
+
+function prepare(){
+  N = D.nodes;
+  $("apiLink").href = D.api+"/items?resource_class_id=173";
+  $("gen").textContent = new Date(D.generated).toLocaleString("fr-FR");
+  Object.values(N).filter(n=>n.class==="artinq:Exercice").forEach(x=>EX[x.title]=x);
+
+  for(const id of D.enquetes){
+    const e=N[id]; if(!e) continue;
+    // Contenu = ressources rattachées par dcterms:isPartOf, puis leurs liens (hors ressources partagées)
+    const seen=new Set([e.id]), content=[], queue=[...(e.reverse["dcterms:isPartOf"]||[])];
+    while(queue.length){
+      const nid=queue.shift(); if(seen.has(nid)) continue; seen.add(nid);
+      const n=N[nid]; if(!n || SHARED.has(n.class)) continue;
+      content.push(n);
+      refs(n).filter(x=>x.k!=="dcterms:isPartOf").forEach(x=>queue.push(x.r));
+      (n.reverse["dcterms:isPartOf"]||[]).forEach(r=>queue.push(r));
+    }
+    const exs=new Set(content.flatMap(n=>vals(n,"artinq:porteSur").map(v=>v.t)).filter(t=>EX[t]));
+    const pRef=vals(e,"artinq:hasParticipant")[0], p=pRef?N[pRef.r]:null;
+    const date=val(e,"artinq:date");
+    E.push({ id:e.id, title:e.title, created:e.created, owner:e.owner, date,
+      participant:p, pLabel: p ? mask(val(p,"foaf:account")||val(p,"artinq:identifiant")||p.title) : null,
+      auth:authOf(p), content, exercises:[...exs],
+      ex:[...exs][0]||null, creator:val(e,"dcterms:creator") });
+  }
+  // Doublons : même titre, même participant, créés à moins de 2 minutes d'écart, sans contenu
+  E.sort((a,b)=>a.created.localeCompare(b.created));
+  for(const x of E){
+    x.dup = !x.content.length && E.some(y=>y!==x && y.title===x.title && y.participant?.id===x.participant?.id
+      && Math.abs(new Date(y.created)-new Date(x.created))<12e4 && (y.content.length || y.id>x.id));
+  }
+  // Exercice probable d'une enquête vide : celui des autres enquêtes du même compte Omeka
+  for(const x of E) if(!x.ex){
+    const same=E.filter(y=>y.owner===x.owner&&y.ex).map(y=>y.ex);
+    const counts={}; same.forEach(s=>counts[s]=(counts[s]||0)+1);
+    const best=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+    if(best && Object.keys(counts).length===1){ x.exGuess=best[0]; }
+  }
+  const exNames=[...new Set(E.map(x=>x.ex||x.exGuess).filter(Boolean))].sort(exCmp);
+  $("fEx").innerHTML=`<option value="">Tous les exercices</option>`+exNames.map(x=>`<option>${esc(x)}</option>`).join("")+`<option value="?">Non déterminé</option>`;
+  $("log").textContent="";
+}
+function exCmp(a,b){
+  const n=x=>{const m=String(x).match(/(\d+)(.*)$/); return m?[+m[1],m[2]]:[1e9,String(x)];};
+  const [x1,y1]=n(a),[x2,y2]=n(b); return x1-x2||y1.localeCompare(y2);
+}
+const exOf = x => x.ex || x.exGuess || null;
+function selected(){
+  return E.filter(x=>!($("optEmpty").checked && !x.content.length) && !($("optDup").checked && x.dup));
+}
+
+function render(){
+  const S=selected(), full=S.filter(x=>x.content.length);
+  const parts=new Set(S.map(x=>x.participant?.id).filter(Boolean));
+  const allContent=new Map(); S.forEach(x=>x.content.forEach(n=>allContent.set(n.id,n)));
+  $("stats").innerHTML=[
+    [S.length, `enquêtes${S.length<E.length?` (sur ${E.length})`:""}`],
+    [`${pct(full.length,S.length)} %`, `avec contenu (${full.length})`],
+    [new Set(S.map(exOf).filter(Boolean)).size, "exercices représentés"],
+    [parts.size, "participants distincts"],
+    [allContent.size, "ressources rattachées"],
+    [E.filter(x=>x.dup).length, "doublons probables"],
+  ].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${esc(l)}</span></div>`).join("");
+
+  // Par exercice
+  const groups={}; S.forEach(x=>{const k=exOf(x)||"?"; (groups[k]=groups[k]||[]).push(x);});
+  const keys=Object.keys(groups).sort((a,b)=>a==="?"?1:b==="?"?-1:exCmp(a,b));
+  let h=`<thead><tr><th>Exercice</th><th>Auteur</th><th>Enquêtes</th><th>Avec contenu</th><th>Participants</th><th>Connexions</th><th>Ressources produites</th><th>Dernière</th></tr></thead><tbody>`;
+  for(const k of keys){
+    const L=groups[k], x=EX[k], url=val(x,"artinq:aPourExemple");
+    const byCls={}; L.forEach(e=>e.content.forEach(n=>byCls[cl(n.class)]=(byCls[cl(n.class)]||0)+1));
+    const auths={}; L.forEach(e=>auths[e.auth]=(auths[e.auth]||0)+1);
+    const guessed=L.filter(e=>!e.ex&&e.exGuess).length;
+    h+=`<tr><td>${k==="?"?`<span class="muted">Non déterminé</span>`:url?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(k)}</a>`:esc(k)}
+        ${guessed?`<div class="muted" style="font-size:.75rem">dont ${guessed} déduite${guessed>1?"s":""} du compte Omeka</div>`:""}</td>
+      <td>${esc(val(x,"bibo:editor")||"")}</td><td class="num"><b>${L.length}</b></td>
+      <td>${pct(L.filter(e=>e.content.length).length,L.length)} %<div class="bar"><i style="width:${pct(L.filter(e=>e.content.length).length,L.length)}%"></i></div></td>
+      <td class="num">${new Set(L.map(e=>e.participant?.id).filter(Boolean)).size}</td>
+      <td>${Object.entries(auths).map(([a,c])=>`<span class="chip">${esc(a)} ${c}</span>`).join("")}</td>
+      <td>${Object.entries(byCls).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<span class="chip">${esc(c)} ${n}</span>`).join("")||`<span class="muted">—</span>`}</td>
+      <td class="muted">${frDate(L.map(e=>e.created).sort().pop())}</td></tr>`;
+  }
+  $("byEx").innerHTML=h+"</tbody>";
+
+  // Connexions
+  const ac=AUTH_ORDER.map(a=>[a,S.filter(x=>x.auth===a).length]).filter(([,c])=>c);
+  const am=Math.max(1,...ac.map(([,c])=>c));
+  $("auth").innerHTML=ac.map(([a,c])=>`<div class="hbar" data-tip="${esc(`${c} enquête${c>1?"s":""} (${pct(c,S.length)} %)\n${a}`)}"><span>${esc(a)}</span><span class="track"><i style="width:${100*c/am}%"></i></span><b>${c}</b></div>`).join("");
+
+  // Chronologie
+  const tl=$("timeline"); tl.innerHTML="";
+  if(S.length){
+    const day=iso=>{const d=new Date(iso); d.setHours(0,0,0,0); return +d;};
+    const lo=Math.min(...S.map(x=>day(x.created))), hi=Math.max(...S.map(x=>day(x.created)));
+    const days=[]; for(let d=new Date(lo); +d<=hi; d.setDate(d.getDate()+1)) days.push(+d);
+    const per=days.map(d=>S.filter(x=>day(x.created)===d)), m=Math.max(1,...per.map(L=>L.length));
+    tl.innerHTML=per.map((L,j)=>{const f=L.filter(x=>x.content.length).length, v=L.length-f;
+      return `<div data-tip="${esc(`${L.length} enquête${L.length>1?"s":""}\n${new Date(days[j]).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}\nAvec contenu : ${f}\nVides : ${v}`)}">${f?`<i class="s-full" style="height:${100*f/m}%"></i>`:""}${v?`<i class="s-empty" style="height:${100*v/m}%"></i>`:""}</div>`;}).join("");
+    $("tlaxis").innerHTML=`<span>${frDate(days[0])}</span><span>max ${m} par jour</span><span>${frDate(days[days.length-1])}</span>`;
+  }
+
+  // Classes
+  const byClass={}; S.forEach(x=>x.content.forEach(n=>{const k=String(n.class); (byClass[k]=byClass[k]||{n:new Set(),e:new Set(),ex:new Set()}); byClass[k].n.add(n.id); byClass[k].e.add(x.id); exOf(x)&&byClass[k].ex.add(exOf(x));}));
+  $("classes").innerHTML=`<thead><tr><th>Classe</th><th>Ressources</th><th>Enquêtes</th><th>Exercices</th><th>Exemples</th></tr></thead><tbody>`+
+    Object.entries(byClass).sort((a,b)=>b[1].n.size-a[1].n.size).map(([k,o])=>`<tr><td>${esc(cl(k==="null"?null:k))} <code class="muted">${k==="null"?"":esc(k)}</code></td>
+      <td class="num"><b>${o.n.size}</b></td><td class="num">${o.e.size}</td><td>${[...o.ex].sort(exCmp).map(esc).join(", ")}</td>
+      <td class="muted" style="font-size:.82rem">${[...o.n].slice(0,4).map(id=>esc(N[id].title)).join(" · ")}${o.n.size>4?" …":""}</td></tr>`).join("")+"</tbody>";
+
+  renderTasks([...allContent.values()]);
+  renderMedia([...allContent.values()], S);
+  renderQuality();
+  renderList();
+}
+
+function dist(list,prop,order){
+  const vs=list.map(n=>val(n,prop)).filter(Boolean);
+  const c={}; vs.forEach(v=>c[v]=(c[v]||0)+1);
+  const ks=order? order.filter(k=>c[k]).concat(Object.keys(c).filter(k=>!order.includes(k))) : Object.keys(c).sort((a,b)=>c[b]-c[a]);
+  const cls=["q1","q2","q3","q4","q0"];
+  return {n:vs.length, html:`<div class="stack">${ks.map((k,i)=>`<i class="${cls[Math.min(i,4)]}" style="flex:${c[k]}" data-tip="${esc(`${c[k]} (${pct(c[k],vs.length)} %)\n${k}`)}"></i>`).join("")}</div>
+    <div class="legend" style="margin:4px 0 0">${ks.map((k,i)=>`<span><i class="${cls[Math.min(i,4)]}"></i>${esc(k)} ${c[k]}</span>`).join("")}</div>`};
+}
+function renderTasks(C){
+  const T=C.filter(n=>n.class==="artinq:Tache"||vals(n,"artinq:frequence").length);
+  if(!T.length){ $("tasks").innerHTML=`<p class="muted">Aucune tâche.</p>`; return; }
+  const blocks=[["Fréquence","artinq:frequence",["Quotidienne","Hebdomadaire","Mensuelle","Occasionnelle","Rare"]],
+    ["Appréciation","artinq:appreciation",["J'aime","Neutre","Je n'aime pas"]],
+    ["Procrastination","artinq:procrastination",["Jamais","Rarement","Parfois","Souvent","Toujours"]],
+    ["Niveau d'expertise","artinq:niveauExpertise",["Débutant","Intermédiaire","Avancé","Expert"]]];
+  const times=T.map(n=>parseFloat(String(val(n,"artinq:tempsNecessaire")||"").replace(",","."))).filter(x=>!isNaN(x));
+  $("tasks").innerHTML=`<div><h3>${T.length} tâches</h3><p class="muted" style="margin:0">Temps nécessaire moyen : <b>${times.length?mean(times).toLocaleString("fr-FR",{maximumFractionDigits:1}):"—"}</b> (${times.length} réponses, unité non précisée)</p>
+      <p class="muted" style="font-size:.8rem">${T.slice(0,8).map(n=>esc(val(n,"artinq:nom")||n.title)).join(" · ")}${T.length>8?" …":""}</p></div>`+
+    blocks.map(([l,p,o])=>{const d=dist(T,p,o); return `<div><h3>${l} <span class="muted">(${d.n})</span></h3>${d.n?d.html:`<span class="muted">—</span>`}</div>`;}).join("");
+}
+
+function renderMedia(C, S){
+  const owner=n=>S.find(x=>x.content.includes(n));
+  const dr=C.filter(n=>n.class==="artinq:ReponseDessin");
+  $("drawings").innerHTML=dr.length?dr.map(n=>{const e=owner(n);
+    return `<figure>${n.thumb?`<a href="${esc(n.thumb.replace("/square/","/large/"))}" target="_blank" rel="noopener"><img src="${esc(n.thumb.replace("/square/","/medium/"))}" alt="${esc(val(n,"artinq:repondA")||n.title)}" loading="lazy"></a>`:`<div class="muted">pas d'image</div>`}
+      <figcaption><b style="color:var(--ink)">${esc(val(n,"artinq:repondA")||"")}</b><br>${esc(e?.pLabel||"")} · ${vals(n,"artinq:aPourTrait").length} traits</figcaption></figure>`;}).join(""):`<p class="muted">Aucun dessin.</p>`;
+
+  const tx=C.filter(n=>["artinq:ReponseTexte","artinq:Reflexion"].includes(n.class)||(val(n,"artinq:texte")&&n.class!=="artinq:ReponseDessin"));
+  $("texts").innerHTML=tx.length?tx.map(n=>{const e=owner(n);
+    return `<blockquote>${esc(val(n,"artinq:texte"))}<cite>${esc(cl(n.class))} — ${esc(val(n,"artinq:repondA")||val(n,"artinq:description")||n.title)} — ${esc(e?.pLabel||"")}${e&&exOf(e)?` (${esc(exOf(e))})`:""}</cite></blockquote>`;}).join(""):`<p class="muted">Aucun texte.</p>`;
+
+  const conv=C.filter(n=>n.class==="artinq:Conversation");
+  const cats={}; conv.forEach(n=>{const m=(val(n,"dcterms:description")||"").match(/Catégorie\s*:\s*([^\n]+)/i); const raw=m?m[1].trim().toLowerCase():""; const c=raw?raw[0].toUpperCase()+raw.slice(1):"(non précisée)"; (cats[c]=cats[c]||[]).push(n.title);});
+  const cm=Math.max(1,...Object.values(cats).map(a=>a.length));
+  $("convCat").innerHTML=conv.length?Object.entries(cats).sort((a,b)=>b[1].length-a[1].length).map(([c,a])=>`<div class="hbar" data-tip="${esc(`${a.length} conversation${a.length>1?"s":""}\n${c}\n`+a.join("\n"))}"><span>${esc(c)}</span><span class="track"><i style="width:${100*a.length/cm}%"></i></span><b>${a.length}</b></div>`).join(""):`<p class="muted">Aucune conversation.</p>`;
+
+  const dice=C.filter(n=>n.class==="artinq:De").map(n=>{const m=(n.title+" "+(val(n,"dcterms:description")||"")).match(/r[ée]sultat\s*:?\s*(\d)|—\s*(\d)\b/i); return {n, r:m?+(m[1]||m[2]):null};});
+  const dc=[1,2,3,4,5,6].map(r=>dice.filter(d=>d.r===r).length), dm=Math.max(1,...dc);
+  $("dice").innerHTML=dice.length?dc.map((c,i)=>`<div class="hbar" data-tip="${esc(`${c} lancer${c>1?"s":""}\nRésultat ${i+1}`)}"><span>Résultat ${i+1}</span><span class="track"><i style="width:${100*c/dm}%"></i></span><b>${c}</b></div>`).join("")+
+    `<p class="muted" style="font-size:.8rem;margin:6px 0 0">${dice.length} lancers enregistrés.</p>`:`<p class="muted">Aucun lancer.</p>`;
+}
+
+function flags(x){
+  const f=[];
+  if(!x.content.length) f.push(["vide","err"]);
+  if(x.dup) f.push(["doublon probable","err"]);
+  if(!x.participant) f.push(["sans participant","err"]);
+  if(!x.ex) f.push([x.exGuess?"exercice déduit":"exercice inconnu",""]);
+  if(!x.date) f.push(["sans artinq:date",""]);
+  if(/\btest|enquette|^,|^\s*$/i.test(x.title)) f.push(["titre de test",""]);
+  if(x.auth==="Identifiant anonyme") f.push(["participant anonyme",""]);
+  return f;
+}
+function renderQuality(){
+  const checks=[["vide","Enquêtes sans aucune ressource rattachée"],["doublon probable","Créées en double (même titre et participant, à moins de 2 min)"],
+    ["sans participant","Sans artinq:hasParticipant"],["exercice inconnu","Exercice introuvable, même via le compte Omeka"],["exercice déduit","Exercice déduit du compte Omeka qui a créé l'enquête"],
+    ["sans artinq:date","Sans la propriété artinq:date"],["titre de test","Titre qui ressemble à un essai"],["participant anonyme","Participant identifié par un code"]];
+  const F=E.map(x=>({x,f:flags(x).map(a=>a[0])}));
+  $("quality").innerHTML=`<thead><tr><th>Point à vérifier</th><th>Enquêtes</th><th>Part</th><th>Concernées</th></tr></thead><tbody>`+
+    checks.map(([k,l])=>{const L=F.filter(o=>o.f.includes(k)); return `<tr><td>${esc(l)}</td><td class="num"><b>${L.length}</b></td><td>${pct(L.length,E.length)} %<div class="bar"><i style="width:${pct(L.length,E.length)}%"></i></div></td>
+      <td class="muted" style="font-size:.8rem">${L.map(o=>`#${o.x.id}`).join(" ")}</td></tr>`;}).join("")+"</tbody>";
+}
+
+function renderList(){
+  const q=$("q").value.trim().toLowerCase(), fe=$("fEx").value;
+  const L=selected().filter(x=>(!fe||(fe==="?"?!exOf(x):exOf(x)===fe)) &&
+    (!q||[x.title,x.pLabel,x.auth,exOf(x),...x.content.map(n=>n.title)].join(" ").toLowerCase().includes(q))).sort((a,b)=>b.created.localeCompare(a.created));
+  $("count").textContent=`${L.length} enquête${L.length>1?"s":""}`;
+  $("list").innerHTML=`<thead><tr><th>#</th><th>Créée</th><th>Titre</th><th>Participant</th><th>Exercice</th><th>Contenu</th><th>À vérifier</th></tr></thead><tbody>`+
+    L.map(x=>{
+      const byCls={}; x.content.forEach(n=>byCls[cl(n.class)]=(byCls[cl(n.class)]||0)+1);
+      const tree=x.content.length?`<details><summary>${Object.entries(byCls).map(([c,n])=>`<span class="chip">${esc(c)} ${n}</span>`).join("")}</summary><ul class="tree">${x.content.map(n=>`<li><span class="muted">${esc(cl(n.class))}</span> — <a href="${esc(D.api)}/items/${n.id}" target="_blank" rel="noopener">${esc(n.title||"#"+n.id)}</a></li>`).join("")}</ul></details>`:`<span class="muted">—</span>`;
+      return `<tr><td class="num"><a href="${esc(D.api)}/items/${x.id}" target="_blank" rel="noopener">${x.id}</a></td>
+        <td class="muted" style="white-space:nowrap">${frDT(x.created)}</td><td>${esc(mask(x.title))}</td>
+        <td>${esc(x.pLabel||"—")}<div class="muted" style="font-size:.75rem">${esc(x.auth)}</div></td>
+        <td style="white-space:nowrap">${exOf(x)?esc(exOf(x))+(x.ex?"":` <span class="muted">(déduit)</span>`):`<span class="muted">?</span>`}</td>
+        <td>${tree}</td><td>${flags(x).map(([l,c])=>`<span class="flag ${c}">${esc(l)}</span>`).join("")}</td></tr>`;}).join("")+"</tbody>";
+}
+
+/* ---------- Infobulle ---------- */
+const tip=$("tip");
+document.addEventListener("pointermove",ev=>{
+  const t=ev.target.closest?.("[data-tip]");
+  if(!t){ tip.style.display="none"; return; }
+  const [first,...rest]=t.dataset.tip.split("\n");
+  tip.textContent=""; const b=document.createElement("b"); b.textContent=first; tip.append(b);
+  if(rest.length) tip.append(document.createTextNode("\n"+rest.join("\n")));
+  tip.style.display="block";
+  const w=tip.offsetWidth, hgt=tip.offsetHeight;
+  tip.style.left=Math.min(ev.clientX+14, innerWidth-w-8)+"px";
+  tip.style.top=(ev.clientY+hgt+20>innerHeight? ev.clientY-hgt-10 : ev.clientY+14)+"px";
+});
+</script>
+</body>
+</html>

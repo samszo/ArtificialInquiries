@@ -1093,3 +1093,7 @@ artinq:aspectAImiter a rdf:Property ;
     rdfs:range xsd:string ;
     skos:scopeNote "Rapprochements : Ex. 13 aspectToEmulate"@fr ;
     vs:term_status "testing" .
+
+artinq:hasParticipant a rdf:Property ;
+    rdfs:label "a comme participant"@fr, "has participant"@en ;
+    vs:term_status "testing" .
