@@ -18,20 +18,33 @@
   td.self{outline:2px solid var(--accent);outline-offset:-3px}
   .flag{font-size:.75rem;color:var(--muted)}
   .controls label{display:inline-flex;align-items:center;gap:6px;font-size:.9rem}
-  .controls button{font:inherit;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer}
+  .controls button:not(.seg button){font:inherit;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer}
   th.sort{cursor:pointer} th.sort:hover{color:var(--ink)} th.sort.on{color:var(--accent)}
   #tip{position:fixed;pointer-events:none;z-index:10;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.8rem;box-shadow:0 4px 14px rgba(0,0,0,.15);max-width:280px;display:none;white-space:pre-line}
   #tip b{font-size:.95rem}
-  .val{font-variant-numeric:tabular-nums}
   tr.dim td{opacity:.45}
   .diff-pos{color:var(--ok)} .diff-neg{color:var(--err)}
+  .camp{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0 4px}
+  .camp .desc{color:var(--muted);font-size:.88rem}
+  .section-sep{border-top:2px solid var(--line);margin-top:48px}
+  .reflect{border-top:1px solid var(--line);padding:12px 0}
+  .reflect:first-child{border-top:0}
+  .reflect h3{font-size:1rem;margin:0 0 4px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+  .reflect .metrics{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted);margin:2px 0 6px}
+  .reflect .metrics b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .reflect p{margin:0;font-size:.9rem;white-space:pre-line}
+  .reflect details summary{cursor:pointer;color:var(--accent);font-size:.82rem;margin-top:4px}
 </style>
 </head>
 <body>
 <header>
   <h1>Analyse des évaluations croisées</h1>
   <nav class="nav"><a href="../comparaison-vocabulaires/index.html">Vocabulaires</a> · <a href="../comparaison-templates/index.html">Modèles de ressources</a> · <b>Évaluations</b> · <a href="../analyse-issues/index.html">Issues</a> · <a href="../analyse-enquetes/index.html">Enquêtes</a> · <a href="../diagramme-classes/index.html">Diagramme de classes</a></nav>
-  <p class="lead">Réponses au formulaire d'évaluation des exercices (<code>response.html</code>), lues en direct depuis le <a id="src" target="_blank" rel="noopener">tableur publié</a>. Chaque réponse teste la connexion à la base Omeka S, les modes d'authentification, les opérations CRUD et donne une note d'ergonomie sur 10.</p>
+  <p class="lead">Réponses aux formulaires d'évaluation des exercices et aux analyses de participation, lues en direct depuis les tableurs publiés. Choisir la campagne d'évaluation à analyser ; les deux dernières sections les comparent.</p>
+  <div class="camp">
+    <div class="seg" id="campSeg" role="group" aria-label="Campagne d'évaluation"></div>
+    <span class="desc" id="campDesc"></span>
+  </div>
   <div class="controls">
     <label><input type="checkbox" id="optSelf" checked> Exclure les auto-évaluations</label>
     <label><input type="checkbox" id="optLast" checked> Garder seulement la dernière évaluation de chaque évaluateur par exercice</label>
@@ -47,7 +60,7 @@
   <div class="card scroll"><table id="criteria"></table></div>
 
   <h2>Classement des exercices</h2>
-  <p class="muted">Pour chaque critère : part des évaluateurs qui l'ont jugé OK (partiel = ½). Score fonctionnel = moyenne de ces taux sur les critères renseignés. Désaccord = écart-type des notes d'ergonomie. Cliquer sur un en-tête pour trier.</p>
+  <p class="muted">Pour chaque critère : part des évaluateurs qui l'ont jugé OK (partiel = ½). Score fonctionnel = moyenne de ces taux sur les critères renseignés. Notes sur 10 : moyenne des évaluateurs. Désaccord = écart-type des notes d'ergonomie. Cliquer sur un en-tête pour trier.</p>
   <div class="card scroll"><table id="ranking"></table></div>
 
   <h2>Qui a évalué qui</h2>
@@ -65,26 +78,75 @@
   <h2>Réponses brutes</h2>
   <div class="controls"><input type="search" id="q" placeholder="Filtrer (évaluateur, exercice…)" size="32"></div>
   <div class="card scroll"><table id="raw"></table></div>
+
+  <div class="section-sep"></div>
+  <h2>Évolution entre les deux évaluations</h2>
+  <p class="muted">Pour chaque exercice, avec les mêmes options (auto-évaluations, doublons) que ci-dessus. La note d'ergonomie se compare d'une campagne à l'autre ; le score fonctionnel non, car les critères ont changé : il est donné pour situer chaque exercice dans sa campagne.</p>
+  <div class="card scroll"><table id="evol"></table></div>
+
+  <h2>Analyses de participation</h2>
+  <p class="muted">Texte de chaque étudiant (« Analysez votre participation au cours »), à côté de ce que mesurent les évaluations : nombre d'évaluations données, et notes reçues par son exercice.</p>
+  <div class="card" id="reflections"></div>
 </main>
-<footer>Données chargées le <span id="gen">—</span>. Les comptes GitHub sont normalisés (minuscules, URL retirée, <code>lenaisis</code> → <code>lenaisi</code>) ; l'exercice est déduit de l'URL (<code>&lt;compte&gt;.github.io/ArtificialInquiries_&lt;n°&gt;</code>).</footer>
+<footer>Données chargées le <span id="gen">—</span>. Sources : <span id="srcLinks"></span>. Les comptes GitHub sont normalisés (minuscules, URL retirée, fautes de frappe corrigées : <code>lenaisis</code>, <code>imene-lalaoui</code>, <code>leitici44</code>…). L'exercice est déduit de l'URL (<code>&lt;compte&gt;.github.io/ArtificialInquiries_&lt;n°&gt;</code>, dépôt GitHub, ou hébergement alwaysdata / vercel rattaché à son auteur).</footer>
 <div id="tip" role="tooltip"></div>
 
 <script>
-const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRgwF4aiwZqkgnaNUhj-3Hn4wp7d0T_ly3UNpRdqjc_0FPyn-0hN_2fFOFK3GXHLk3KI9kPhCF51ycw/pub?gid=1820839703&single=true&output=csv";
-// Critères : index de colonne dans le CSV → libellé court, groupe
-const CRIT = [
-  {i:3,  k:"base",   l:"Base OMK", g:"Connexion"},
-  {i:4,  k:"omk",    l:"Omeka",    g:"Authentification"},
-  {i:5,  k:"github", l:"GitHub",   g:"Authentification"},
-  {i:6,  k:"google", l:"Google",   g:"Authentification"},
-  {i:7,  k:"cas1",   l:"CAS",      g:"Authentification"},
-  {i:8,  k:"cas2",   l:"CAS (2ᵉ)", g:"Authentification"},
-  {i:9,  k:"c",      l:"Create",   g:"CRUD"},
-  {i:10, k:"r",      l:"Read",     g:"CRUD"},
-  {i:11, k:"u",      l:"Update",   g:"CRUD"},
-  {i:12, k:"d",      l:"Delete",   g:"CRUD"},
+/* ---------- Sources ---------- */
+const CAMPAIGNS = [
+  { id:"c1", label:"Évaluation 1", desc:"novembre — connexion à la base, authentification, CRUD",
+    url:"https://docs.google.com/spreadsheets/d/e/2PACX-1vRgwF4aiwZqkgnaNUhj-3Hn4wp7d0T_ly3UNpRdqjc_0FPyn-0hN_2fFOFK3GXHLk3KI9kPhCF51ycw/pub?gid=1820839703&single=true&output=csv",
+    rater:1, link:2,
+    crit:[
+      {i:3,  k:"base",   l:"Base OMK", g:"Connexion"},
+      {i:4,  k:"omk",    l:"Omeka",    g:"Authentification"},
+      {i:5,  k:"github", l:"GitHub",   g:"Authentification"},
+      {i:6,  k:"google", l:"Google",   g:"Authentification"},
+      {i:7,  k:"cas1",   l:"CAS",      g:"Authentification"},
+      {i:8,  k:"cas2",   l:"CAS (2ᵉ)", g:"Authentification"},
+      {i:9,  k:"c",      l:"Create",   g:"CRUD"},
+      {i:10, k:"r",      l:"Read",     g:"CRUD"},
+      {i:11, k:"u",      l:"Update",   g:"CRUD"},
+      {i:12, k:"d",      l:"Delete",   g:"CRUD"},
+    ],
+    scores:[{k:"erg", i:13, l:"Ergonomie"}] },
+  { id:"c2", label:"Évaluation 2", desc:"décembre — participants, enquêtes, navigation, données, documentation",
+    url:"https://docs.google.com/spreadsheets/d/e/2PACX-1vRd9npqe6T2o1fkHNCM1lqAET0vMwu8OMFtoGoQrV1AXKgULKJ9SXc52XGMWkvkSpDa4-JkfjALb5dP/pub?gid=1818626025&single=true&output=csv",
+    rater:1, link:2,
+    crit:[
+      {i:3,  k:"pid",    l:"Identifiant participant", g:"Participant"},
+      {i:8,  k:"pget",   l:"Participant existant",    g:"Participant"},
+      {i:13, k:"enq",    l:"Choisir / créer l'enquête", g:"Enquête et navigation"},
+      {i:14, k:"done",   l:"Exercices faits / à faire", g:"Enquête et navigation"},
+      {i:5,  k:"cur",    l:"Exercice en cours",       g:"Enquête et navigation"},
+      {i:6,  k:"order",  l:"Ordre des exercices",     g:"Enquête et navigation"},
+      {i:7,  k:"own",    l:"Modif. / suppr. par l'auteur seul", g:"Données"},
+      {i:12, k:"auto",   l:"Autocomplétion",          g:"Données"},
+      {i:15, k:"rel",    l:"Relations entre exercices", g:"Données"},
+      {i:4,  k:"long",   l:"Infos traitements longs", g:"Interface"},
+      {i:16, k:"i18n",   l:"Multilingue",             g:"Interface"},
+      // Colonne à choix multiples : chaque option devient un critère (cochée = OK)
+      {i:10, k:"docT",   l:"Doc. technique",    g:"Documentation", opt:"technique"},
+      {i:10, k:"docU",   l:"Doc. utilisateur",  g:"Documentation", opt:"utilisateur"},
+      {i:10, k:"docI",   l:"Doc. installation", g:"Documentation", opt:"installation"},
+    ],
+    scores:[{k:"erg", i:11, l:"Ergonomie"}, {k:"dictee", i:9, l:"Dictée orale"}] },
 ];
-const RATER_ALIAS = {"lenaisis":"lenaisi"};
+const REFLECT_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTfTmFuqUKibQTcbLVufB7xx3l-kUy3JvJSV5XTk4S2OR8kS9cJyom0bSWiHCeSArudHNmwmpE595MV/pub?gid=60939770&single=true&output=csv";
+
+// Comptes mal saisis → compte GitHub
+const RATER_ALIAS = {"lenaisis":"lenaisi","imene-lalaoui":"lalaoui-imene","leitici44":"leiticia44","farisguefarisgue":"farisgue","zakariaradi":"zakariaradi1","antoinejarnou":"antoinejarnoux"};
+// Hébergements hors GitHub Pages → [compte, exercice] (vérifié d'après le contenu des pages)
+const HOST_ALIAS = {
+  "imene-artinq.alwaysdata.net":["lalaoui-imene","2.a"],
+  "lamiaa.alwaysdata.net":["lamiaalaassel","3.b"],
+  "lenaisi.alwaysdata.net":["lenaisi","4"],
+  "lakab.alwaysdata.net":["lakabhakima45-cmd","5"],
+  "artinq.alwaysdata.net":["zakariaradi1","6"],
+  "nachit.alwaysdata.net":["nachithatim","6.c"],
+  "maroua-artinq8.alwaysdata.net":["marouabenjelloun","8"],
+  "artificialinquiries1.vercel.app":["antoinejarnoux","1"],
+};
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -93,9 +155,15 @@ const sd = a => { if(a.length<2) return null; const m=mean(a); return Math.sqrt(
 const fmt = (x,d=1) => x==null ? "—" : x.toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d});
 const pctTxt = x => x==null ? "—" : Math.round(100*x)+" %";
 
-let ALL = [], sortKey = "score", sortDir = -1;
+let DATA = {}, REFLECT = [], CAMP = CAMPAIGNS[CAMPAIGNS.length-1], sortKey = "score", sortDir = -1;
+try{ const h=location.hash.slice(1); if(CAMPAIGNS.some(c=>c.id===h)) CAMP=CAMPAIGNS.find(c=>c.id===h); }catch(e){}
 
-$("src").href = CSV_URL;
+$("campSeg").innerHTML = CAMPAIGNS.map(c=>`<button type="button" data-c="${c.id}">${esc(c.label)}</button>`).join("");
+$("campSeg").onclick = ev => { const b=ev.target.closest("button"); if(!b) return; CAMP=CAMPAIGNS.find(c=>c.id===b.dataset.c);
+  try{ history.replaceState(null,"","#"+CAMP.id); }catch(e){}
+  if(sortKey!=="label"&&sortKey!=="n"&&sortKey!=="score"&&!CAMP.crit.some(c=>c.k===sortKey)&&!CAMP.scores.some(s=>s.k===sortKey)) sortKey="score";
+  render(); };
+$("srcLinks").innerHTML = [...CAMPAIGNS.map(c=>[c.url,c.label]),[REFLECT_URL,"Analyses de participation"]].map(([u,l])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join(" · ");
 $("reload").onclick = load;
 $("optSelf").onchange = $("optLast").onchange = render;
 $("q").oninput = renderRaw;
@@ -121,20 +189,25 @@ function val(s){
   return null;
 }
 function rater(s){
-  s=(s||"").trim().replace(/^https?:\/\/(www\.)?github\.com\//i,"").replace(/\/.*$/,"").toLowerCase();
+  s=(s||"").trim();
+  const gh=s.match(/^https?:\/\/([^./]+)\.github\.io/i);
+  if(gh) s=gh[1];
+  s=s.replace(/^https?:\/\/(www\.)?github\.com\//i,"").replace(/\/.*$/,"").toLowerCase();
   return RATER_ALIAS[s]||s;
 }
 function exercise(link){
-  const raw=(link||"").trim();
+  // Certaines cellules contiennent du texte autour du lien : on garde la première URL
+  const raw=((link||"").match(/https?:\/\/\S+/)?.[0] || link || "").trim();
   try{
     const u=new URL(raw), seg=u.pathname.split("/").filter(Boolean), h=u.hostname.toLowerCase();
     let owner, repo;
+    if(HOST_ALIAS[h]){ const [o,ex]=HOST_ALIAS[h]; return mk(o,ex); }
     if(h.endsWith(".github.io")){ owner=h.replace(/\.github\.io$/,""); repo=seg[0]; }
     else if(h==="github.com"){ owner=seg[0]?.toLowerCase(); repo=seg[1]; }
-    else { owner=h; repo=null; }
-    const ex = repo ? repo.replace(/^ArtificialInquiries_?/i,"") : null;
-    return { key: ex ? "ex:"+ex.toLowerCase() : "host:"+h, ex, owner, label: ex ? `Ex. ${ex} · ${owner}` : h };
-  }catch(e){ return { key:"?:"+raw, ex:null, owner:null, label: raw||"(vide)" }; }
+    if(!owner||!repo||!/^ArtificialInquiries/i.test(repo)) return {key:"?:"+raw, ex:null, owner:null, label:raw.slice(0,60)||"(vide)", unknown:true};
+    return mk(RATER_ALIAS[owner]||owner, repo.replace(/^ArtificialInquiries_?/i,""));
+  }catch(e){ return { key:"?:"+raw, ex:null, owner:null, label: raw.slice(0,60)||"(vide)", unknown:true }; }
+  function mk(owner,ex){ return { key:"ex:"+ex.toLowerCase(), ex, owner, label:`Ex. ${ex} · ${owner}` }; }
 }
 function parseDate(s){
   const m=(s||"").match(/(\d+)\/(\d+)\/(\d+)\s+(\d+):(\d+):(\d+)/);
@@ -144,40 +217,69 @@ function exSort(a,b){
   const n=x=>{const m=String(x.ex||"").match(/^(\d+)(.*)$/); return m?[+m[1],m[2]]:[1e9,x.label];};
   const [x1,y1]=n(a),[x2,y2]=n(b); return x1-x2||String(y1).localeCompare(String(y2));
 }
+const num = s => { const x=parseFloat(String(s||"").replace(",",".")); return isNaN(x)?null:x; };
 
+async function fetchCSV(url){
+  const r=await fetch(url,{cache:"no-store"});
+  if(!r.ok) throw new Error("HTTP "+r.status);
+  return parseCSV(await r.text()).filter(r=>r.some(c=>c.trim()));
+}
 async function load(){
   $("log").textContent="Chargement…";
-  try{
-    const r=await fetch(CSV_URL,{cache:"no-store"});
-    if(!r.ok) throw new Error("HTTP "+r.status);
-    const rows=parseCSV(await r.text()).filter(r=>r.some(c=>c.trim()));
-    ALL = rows.slice(1).map((c,idx)=>{
-      const e=exercise(c[2]), who=rater(c[1]);
-      const v={}; CRIT.forEach(k=>v[k.k]=val(c[k.i]));
-      const answered=CRIT.map(k=>v[k.k]).filter(x=>x!=null);
-      const erg=parseFloat((c[13]||"").replace(",","."));
-      return { idx, date:parseDate(c[0]), dateTxt:c[0], rater:who, rawRater:(c[1]||"").trim(), link:(c[2]||"").trim(),
-        ...e, v, score: answered.length ? mean(answered) : null, nAns:answered.length,
-        erg: isNaN(erg)?null:erg, self: !!e.owner && e.owner===who };
-    });
-    $("gen").textContent=new Date().toLocaleString("fr-FR");
-    $("log").textContent="";
-    render();
-  }catch(e){
-    $("log").innerHTML=`<span class="err-msg">Impossible de lire le tableur : ${esc(e.message)}</span>`;
-  }
+  const errors=[];
+  await Promise.all([
+    ...CAMPAIGNS.map(async camp=>{
+      try{
+        const rows=await fetchCSV(camp.url);
+        DATA[camp.id]=rows.slice(1).map((c,idx)=>{
+          const e=exercise(c[camp.link]), who=rater(c[camp.rater]);
+          const v={};
+          for(const k of camp.crit){
+            if(k.opt){ const cell=(c[k.i]||"").trim().toLowerCase(); v[k.k]= cell ? (cell.split(/\s*,\s*/).includes(k.opt)?1:0) : null; }
+            else v[k.k]=val(c[k.i]);
+          }
+          const answered=camp.crit.map(k=>v[k.k]).filter(x=>x!=null);
+          const s={}; camp.scores.forEach(sc=>s[sc.k]=num(c[sc.i]));
+          return { camp:camp.id, idx, date:parseDate(c[0]), dateTxt:c[0], rater:who, rawRater:(c[camp.rater]||"").trim(), link:(c[camp.link]||"").trim(),
+            ...e, v, s, erg:s.erg, score: answered.length ? mean(answered) : null, nAns:answered.length,
+            self: !!e.owner && e.owner===who };
+        });
+      }catch(e){ errors.push(`${camp.label} : ${e.message}`); DATA[camp.id]=DATA[camp.id]||[]; }
+    }),
+    (async()=>{
+      try{
+        const rows=await fetchCSV(REFLECT_URL);
+        // Une analyse par personne : la plus récente
+        const by={};
+        rows.slice(1).forEach(c=>{ const who=rater(c[1]), d=parseDate(c[0]); if(!who) return;
+          if(!by[who]||d>=by[who].date) by[who]={who, date:d, dateTxt:c[0], text:(c[2]||"").trim(), n:(by[who]?.n||0)+1}; else by[who].n++; });
+        REFLECT=Object.values(by);
+      }catch(e){ errors.push(`Analyses de participation : ${e.message}`); }
+    })(),
+  ]);
+  $("gen").textContent=new Date().toLocaleString("fr-FR");
+  $("log").innerHTML=errors.length?`<span class="err-msg">Lecture impossible — ${esc(errors.join(" ; "))}</span>`:"";
+  render();
 }
 
 /* ---------- Sélection ---------- */
-function selection(){
-  const exclSelf=$("optSelf").checked, lastOnly=$("optLast").checked;
-  ALL.forEach(r=>{ r.superseded=false; });
+function selection(campId){
+  const rows=DATA[campId]||[], exclSelf=$("optSelf").checked, lastOnly=$("optLast").checked;
+  rows.forEach(r=>{ r.superseded=false; });
   if(lastOnly){
     const latest={};
-    for(const r of ALL){ const k=r.rater+"|"+r.key; if(!latest[k]||r.date>=latest[k].date) latest[k]=r; }
-    ALL.forEach(r=>{ r.superseded = latest[r.rater+"|"+r.key]!==r; });
+    for(const r of rows){ const k=r.rater+"|"+r.key; if(!latest[k]||r.date>=latest[k].date) latest[k]=r; }
+    rows.forEach(r=>{ r.superseded = latest[r.rater+"|"+r.key]!==r; });
   }
-  return ALL.filter(r=>!r.superseded && !(exclSelf&&r.self));
+  return rows.filter(r=>!r.superseded && !(exclSelf&&r.self) && !r.unknown);
+}
+// Statistiques d'un exercice dans une campagne
+function exStats(camp, S, key){
+  const rs=S.filter(r=>r.key===key);
+  const per={}; camp.crit.forEach(c=>{ const a=rs.map(r=>r.v[c.k]).filter(x=>x!=null); per[c.k]=a.length?mean(a):null; });
+  const pv=Object.values(per).filter(x=>x!=null);
+  const sc={}; camp.scores.forEach(s=>sc[s.k]=mean(rs.map(r=>r.s[s.k]).filter(x=>x!=null)));
+  return {n:rs.length, per, score:pv.length?mean(pv):null, sc, erg:sc.erg, sd:sd(rs.map(r=>r.erg).filter(x=>x!=null))};
 }
 
 /* ---------- Rendu ---------- */
@@ -186,10 +288,13 @@ function heatCell(p, tip){
   const a=.08+.62*p, light=p>.55;
   return `<td class="heat" style="background:rgba(var(--heat),${a.toFixed(2)});${light?"color:#fff":""}" data-tip="${esc(tip)}">${Math.round(100*p)}</td>`;
 }
+const signed=(x,d,unit="")=>x==null?"—":`<span class="${x>0.05?"diff-pos":x<-0.05?"diff-neg":""}">${x>0?"+":""}${fmt(x,d)}${unit}</span>`;
 
 function render(){
-  const S=selection();
-  const exMap=new Map(); ALL.forEach(r=>{ if(!exMap.has(r.key)) exMap.set(r.key,{key:r.key,ex:r.ex,owner:r.owner,label:r.label}); });
+  document.querySelectorAll("#campSeg button").forEach(b=>b.classList.toggle("on",b.dataset.c===CAMP.id));
+  $("campDesc").textContent=CAMP.desc;
+  const ALL=DATA[CAMP.id]||[], S=selection(CAMP.id), CRIT=CAMP.crit;
+  const exMap=new Map(); ALL.filter(r=>!r.unknown).forEach(r=>{ if(!exMap.has(r.key)) exMap.set(r.key,{key:r.key,ex:r.ex,owner:r.owner,label:r.label}); });
   const raters=[...new Set(ALL.map(r=>r.rater))].sort();
   const ergs=S.map(r=>r.erg).filter(x=>x!=null), scores=S.map(r=>r.score).filter(x=>x!=null);
 
@@ -200,6 +305,7 @@ function render(){
     [pctTxt(mean(scores)), "score fonctionnel moyen"],
     [fmt(mean(ergs)), "ergonomie moyenne /10"],
     [ALL.filter(r=>r.self).length, "auto-évaluations"],
+    ...(ALL.some(r=>r.unknown)?[[ALL.filter(r=>r.unknown).length, "liens non reconnus"]]:[]),
   ].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${esc(l)}</span></div>`).join("");
 
   // Critères
@@ -215,31 +321,27 @@ function render(){
   $("criteria").innerHTML=h+"</tbody>";
 
   // Classement
-  const rank=[...exMap.values()].map(e=>{
-    const rs=S.filter(r=>r.key===e.key);
-    const per={}; CRIT.forEach(c=>{ const a=rs.map(r=>r.v[c.k]).filter(x=>x!=null); per[c.k]=a.length?mean(a):null; });
-    const pv=Object.values(per).filter(x=>x!=null);
-    const eg=rs.map(r=>r.erg).filter(x=>x!=null);
-    return {...e, n:rs.length, per, score:pv.length?mean(pv):null, erg:mean(eg), sd:sd(eg)};
-  }).filter(e=>e.n);
-  const keyVal={label:e=>e.ex?null:e.label, n:e=>e.n, score:e=>e.score, erg:e=>e.erg, sd:e=>e.sd};
+  const rank=[...exMap.values()].map(e=>({...e, ...exStats(CAMP,S,e.key)})).filter(e=>e.n);
+  const keyVal={label:()=>null, n:e=>e.n, score:e=>e.score, sd:e=>e.sd};
   CRIT.forEach(c=>keyVal[c.k]=e=>e.per[c.k]);
+  CAMP.scores.forEach(s=>keyVal[s.k]=e=>e.sc[s.k]);
   rank.sort((a,b)=>{
     if(sortKey==="label") return sortDir*exSort(a,b);
     const x=keyVal[sortKey](a), y=keyVal[sortKey](b);
     if(x==null&&y==null) return exSort(a,b); if(x==null) return 1; if(y==null) return -1;
     return sortDir*(x-y)||exSort(a,b);
   });
-  const th=(k,l,extra="")=>`<th class="sort ${sortKey===k?"on":""}" data-k="${k}" ${extra}>${l}${sortKey===k?(sortDir>0?" ▲":" ▼"):""}</th>`;
+  const th=(k,l)=>`<th class="sort ${sortKey===k?"on":""}" data-k="${k}">${l}${sortKey===k?(sortDir>0?" ▲":" ▼"):""}</th>`;
   const groups=[...new Set(CRIT.map(c=>c.g))];
-  h=`<thead><tr class="grp"><th colspan="2"></th>${groups.map(g=>`<th colspan="${CRIT.filter(c=>c.g===g).length}">${esc(g)}</th>`).join("")}<th colspan="3"></th></tr>
-    <tr>${th("label","Exercice")}${th("n","Éval.")}${CRIT.map(c=>th(c.k,esc(c.l))).join("")}${th("score","Score fonctionnel")}${th("erg","Ergonomie")}${th("sd","Désaccord")}</tr></thead><tbody>`;
+  h=`<thead><tr class="grp"><th colspan="2"></th>${groups.map(g=>`<th colspan="${CRIT.filter(c=>c.g===g).length}">${esc(g)}</th>`).join("")}<th colspan="${2+CAMP.scores.length}"></th></tr>
+    <tr>${th("label","Exercice")}${th("n","Éval.")}${CRIT.map(c=>th(c.k,esc(c.l))).join("")}${th("score","Score fonctionnel")}${CAMP.scores.map(s=>th(s.k,esc(s.l))).join("")}${th("sd","Désaccord")}</tr></thead><tbody>`;
   for(const e of rank){
     const url=ALL.find(r=>r.key===e.key)?.link;
-    h+=`<tr><td><a href="${esc(url)}" target="_blank" rel="noopener">${esc(e.label)}</a></td><td class="num">${e.n}</td>`+
+    h+=`<tr><td style="white-space:nowrap"><a href="${esc(url)}" target="_blank" rel="noopener">${esc(e.label)}</a></td><td class="num">${e.n}</td>`+
       CRIT.map(c=>heatCell(e.per[c.k], `${e.label} — ${c.l}`)).join("")+
-      `<td>${pctTxt(e.score)}<div class="bar"><i style="width:${Math.round(100*(e.score||0))}%"></i></div></td>
-       <td class="num">${fmt(e.erg)}</td><td class="num">${e.sd==null?"—":fmt(e.sd)}</td></tr>`;
+      `<td>${pctTxt(e.score)}<div class="bar"><i style="width:${Math.round(100*(e.score||0))}%"></i></div></td>`+
+      CAMP.scores.map(s=>`<td class="num">${fmt(e.sc[s.k])}</td>`).join("")+
+      `<td class="num">${e.sd==null?"—":fmt(e.sd)}</td></tr>`;
   }
   $("ranking").innerHTML=h+"</tbody>";
   $("ranking").querySelectorAll("th.sort").forEach(t=>t.onclick=()=>{
@@ -264,27 +366,25 @@ function render(){
   $("cross").innerHTML=h+"</tbody>";
 
   // Profils évaluateurs
-  const consensus=(r)=>{ const o=S.filter(x=>x.key===r.key&&x.rater!==r.rater&&x.erg!=null).map(x=>x.erg); return o.length?mean(o):null; };
-  const consensusScore=(r)=>{ const o=S.filter(x=>x.key===r.key&&x.rater!==r.rater&&x.score!=null).map(x=>x.score); return o.length?mean(o):null; };
+  const consensus=(r,f)=>{ const o=S.filter(x=>x.key===r.key&&x.rater!==r.rater&&f(x)!=null).map(f); return o.length?mean(o):null; };
   const prof=raters.map(who=>{
     const rs=S.filter(r=>r.rater===who);
-    const dE=rs.filter(r=>r.erg!=null).map(r=>{const c=consensus(r); return c==null?null:r.erg-c;}).filter(x=>x!=null);
-    const dS=rs.filter(r=>r.score!=null).map(r=>{const c=consensusScore(r); return c==null?null:r.score-c;}).filter(x=>x!=null);
+    const dE=rs.filter(r=>r.erg!=null).map(r=>{const c=consensus(r,x=>x.erg); return c==null?null:r.erg-c;}).filter(x=>x!=null);
+    const dS=rs.filter(r=>r.score!=null).map(r=>{const c=consensus(r,x=>x.score); return c==null?null:r.score-c;}).filter(x=>x!=null);
     return {who, n:rs.length, erg:mean(rs.map(r=>r.erg).filter(x=>x!=null)), score:mean(rs.map(r=>r.score).filter(x=>x!=null)),
       dE:mean(dE), dS:mean(dS), miss:rs.filter(r=>r.erg==null).length, partial:rs.filter(r=>r.nAns<CRIT.length).length};
   }).filter(p=>p.n).sort((a,b)=>b.n-a.n);
-  const signed=(x,d,unit="")=>x==null?"—":`<span class="${x>0.05?"diff-pos":x<-0.05?"diff-neg":""}">${x>0?"+":""}${fmt(x,d)}${unit}</span>`;
   $("raters").innerHTML=`<thead><tr><th>Évaluateur</th><th>Évaluations</th><th>Ergonomie moyenne donnée</th><th>Écart au consensus (ergonomie)</th><th>Score fonctionnel moyen donné</th><th>Écart au consensus (fonctionnel)</th><th>Réponses incomplètes</th></tr></thead><tbody>`+
     prof.map(p=>`<tr><td>${esc(p.who)}</td><td class="num">${p.n}</td><td class="num">${fmt(p.erg)}</td><td class="num">${signed(p.dE,1)}</td>
       <td class="num">${pctTxt(p.score)}</td><td class="num">${p.dS==null?"—":signed(100*p.dS,0," pts")}</td>
-      <td class="num muted" style="white-space:nowrap">${[p.partial?`${p.partial} critère(s) manquant(s)`:"",p.miss?`${p.miss} sans note`:""].filter(Boolean).join(" · ")||""}</td></tr>`).join("")+"</tbody>";
+      <td class="num muted" style="white-space:nowrap">${[p.partial?`${p.partial} critère(s) manquant(s)`:"",p.miss?`${p.miss} sans note`:""].filter(Boolean).join(" · ")}</td></tr>`).join("")+"</tbody>";
 
   // Auto-évaluation vs pairs
   const lastOnly=$("optLast").checked;
   const selfRows=[...exMap.values()].map(e=>{
     const own=ALL.filter(r=>r.key===e.key&&r.self).sort((a,b)=>b.date-a.date)[0];
     if(!own) return null;
-    let peers=ALL.filter(r=>r.key===e.key&&!r.self&&(!lastOnly||!r.superseded));
+    const peers=ALL.filter(r=>r.key===e.key&&!r.self&&(!lastOnly||!r.superseded));
     return {e, own, n:peers.length, pE:mean(peers.map(r=>r.erg).filter(x=>x!=null)), pS:mean(peers.map(r=>r.score).filter(x=>x!=null))};
   }).filter(Boolean).sort((a,b)=>exSort(a.e,b.e));
   $("selfcmp").innerHTML=`<thead><tr><th>Exercice</th><th>Ergonomie (auto)</th><th>Ergonomie (pairs)</th><th>Écart</th><th>Fonctionnel (auto)</th><th>Fonctionnel (pairs)</th><th>Écart</th><th>Pairs</th></tr></thead><tbody>`+
@@ -294,19 +394,60 @@ function render(){
       <td class="num">${s.n}</td></tr>`).join(""):`<tr><td colspan="8" class="muted">Aucune auto-évaluation.</td></tr>`)+"</tbody>";
 
   renderRaw();
+  renderEvolution();
+  renderReflections();
 }
 
 function renderRaw(){
-  const S=new Set(selection()), q=$("q").value.trim().toLowerCase();
+  const ALL=DATA[CAMP.id]||[], CRIT=CAMP.crit, S=new Set(selection(CAMP.id)), q=$("q").value.trim().toLowerCase();
   const sym=x=>x===1?`<span class="badge b-ok">OK</span>`:x===0?`<span class="badge b-err">KO</span>`:x===.5?`<span class="badge b-warn">±</span>`:`<span class="muted">·</span>`;
   const rows=ALL.filter(r=>!q||[r.rater,r.rawRater,r.label,r.link].join(" ").toLowerCase().includes(q)).sort((a,b)=>b.date-a.date);
-  $("raw").innerHTML=`<thead><tr><th>Date</th><th>Évaluateur</th><th>Exercice</th>${CRIT.map(c=>`<th>${esc(c.l)}</th>`).join("")}<th>Ergo.</th><th>Statut</th></tr></thead><tbody>`+
+  $("raw").innerHTML=`<thead><tr><th>Date</th><th>Évaluateur</th><th>Exercice</th>${CRIT.map(c=>`<th>${esc(c.l)}</th>`).join("")}${CAMP.scores.map(s=>`<th>${esc(s.l)}</th>`).join("")}<th>Statut</th></tr></thead><tbody>`+
     rows.map(r=>`<tr class="${S.has(r)?"":"dim"}"><td class="muted" style="white-space:nowrap">${esc(r.dateTxt)}</td>
-      <td>${esc(r.rater)}${r.rawRater.toLowerCase()!==r.rater?`<div class="flag">${esc(r.rawRater)}</div>`:""}</td>
-      <td><a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.label)}</a></td>
+      <td>${esc(r.rater)}${r.rawRater.toLowerCase()!==r.rater?`<div class="flag">${esc(r.rawRater.slice(0,60))}</div>`:""}</td>
+      <td>${r.unknown?esc(r.label):`<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.label)}</a>`}</td>
       ${CRIT.map(c=>`<td>${sym(r.v[c.k])}</td>`).join("")}
-      <td class="num">${r.erg??"—"}</td>
-      <td class="flag">${[r.self?"auto-évaluation":"", r.superseded?"remplacée par une réponse plus récente":""].filter(Boolean).join(" · ")}</td></tr>`).join("")+"</tbody>";
+      ${CAMP.scores.map(s=>`<td class="num">${r.s[s.k]??"—"}</td>`).join("")}
+      <td class="flag">${[r.unknown?"exercice non reconnu":"", r.self?"auto-évaluation":"", r.superseded?"remplacée par une réponse plus récente":""].filter(Boolean).join(" · ")}</td></tr>`).join("")+"</tbody>";
+}
+
+/* ---------- Comparaison des campagnes ---------- */
+function exIndex(){
+  const m=new Map();
+  CAMPAIGNS.forEach(c=>(DATA[c.id]||[]).filter(r=>!r.unknown).forEach(r=>{ if(!m.has(r.key)) m.set(r.key,{key:r.key,ex:r.ex,owner:r.owner,label:r.label}); }));
+  return [...m.values()].sort(exSort);
+}
+function renderEvolution(){
+  const [c1,c2]=CAMPAIGNS, S1=selection(c1.id), S2=selection(c2.id);
+  const rows=exIndex().map(e=>({e, a:exStats(c1,S1,e.key), b:exStats(c2,S2,e.key)})).filter(x=>x.a.n||x.b.n);
+  const all1=mean(rows.map(x=>x.a.erg).filter(x=>x!=null)), all2=mean(rows.map(x=>x.b.erg).filter(x=>x!=null));
+  $("evol").innerHTML=`<thead><tr class="grp"><th></th><th colspan="3">${esc(c1.label)}</th><th colspan="4">${esc(c2.label)}</th><th></th></tr>
+    <tr><th>Exercice</th><th>Éval.</th><th>Score fonctionnel</th><th>Ergonomie</th><th>Éval.</th><th>Score fonctionnel</th><th>Ergonomie</th><th>Dictée orale</th><th>Évolution de l'ergonomie</th></tr></thead><tbody>`+
+    rows.map(({e,a,b})=>`<tr><td style="white-space:nowrap">${esc(e.label)}</td>
+      <td class="num">${a.n||""}</td><td>${a.n?`${pctTxt(a.score)}<div class="bar"><i style="width:${Math.round(100*(a.score||0))}%"></i></div>`:`<span class="muted">—</span>`}</td><td class="num">${fmt(a.erg)}</td>
+      <td class="num">${b.n||""}</td><td>${b.n?`${pctTxt(b.score)}<div class="bar"><i style="width:${Math.round(100*(b.score||0))}%"></i></div>`:`<span class="muted">—</span>`}</td><td class="num">${fmt(b.erg)}</td><td class="num">${fmt(b.sc.dictee)}</td>
+      <td class="num">${a.erg!=null&&b.erg!=null?signed(b.erg-a.erg,1):"—"}</td></tr>`).join("")+
+    `<tr><td><b>Moyenne des exercices</b></td><td></td><td></td><td class="num"><b>${fmt(all1)}</b></td><td></td><td></td><td class="num"><b>${fmt(all2)}</b></td><td></td><td class="num"><b>${all1!=null&&all2!=null?signed(all2-all1,1):"—"}</b></td></tr></tbody>`;
+}
+
+function renderReflections(){
+  const exs=exIndex();
+  const sel=Object.fromEntries(CAMPAIGNS.map(c=>[c.id,selection(c.id)]));
+  const people=[...new Set([...REFLECT.map(r=>r.who)])].sort();
+  if(!people.length){ $("reflections").innerHTML=`<p class="muted">Aucune analyse de participation.</p>`; return; }
+  const words=t=>(t.match(/[\p{L}\p{N}’']+/gu)||[]).length;
+  $("reflections").innerHTML=people.map(who=>{
+    const r=REFLECT.find(x=>x.who===who), own=exs.filter(e=>e.owner===who);
+    const given=CAMPAIGNS.map(c=>`${esc(c.label)} : <b>${sel[c.id].filter(x=>x.rater===who).length}</b> évaluation(s) données`).join(" · ");
+    const received=own.map(e=>{
+      const parts=CAMPAIGNS.map(c=>{const st=exStats(c,sel[c.id],e.key); return st.n?`${esc(c.label)} : ergonomie <b>${fmt(st.erg)}</b>, fonctionnel <b>${pctTxt(st.score)}</b> (${st.n} éval.)`:null;}).filter(Boolean);
+      return `${esc(e.label)} — ${parts.join(" · ")||"non évalué"}`;
+    }).join("<br>");
+    const text=r.text, short=text.length>420;
+    return `<div class="reflect"><h3>${esc(who)} <span class="tag muted" style="font-size:.78rem;font-weight:400">${esc(r.dateTxt)} · ${words(text)} mots${r.n>1?` · ${r.n} envois, le dernier est affiché`:""}</span></h3>
+      <div class="metrics"><span>${given}</span>${received?`<span>${received}</span>`:`<span>aucun exercice rattaché</span>`}</div>
+      ${short?`<p>${esc(text.slice(0,420))}…</p><details><summary>Lire la suite</summary><p>${esc(text)}</p></details>`:`<p>${esc(text)}</p>`}</div>`;
+  }).join("");
 }
 
 /* ---------- Infobulle ---------- */
