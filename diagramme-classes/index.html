@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagramme de classes</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .controls label{display:inline-flex;align-items:center;gap:6px;font-size:.9rem}
+  .controls button,.zoom button{font:inherit;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer}
+  #canvas{overflow:auto;max-height:80vh;min-height:300px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;position:relative}
+  #canvas svg{display:block;margin:0 auto;height:auto}
+  .zoom{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .legend{display:flex;flex-wrap:wrap;gap:18px;font-size:.82rem;color:var(--muted);margin:8px 0}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .ln{display:inline-block;width:28px;border-top:2px solid var(--ink)}
+  .ln.dash{border-top-style:dashed} .ln.dot{border-top-style:dotted}
+  .cls-card{border-top:1px solid var(--line);padding:12px 0}
+  .cls-card:first-child{border-top:0}
+  .cls-card h3{margin:0;font-size:1rem}
+  .cls-card .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:6px}
+  .cls-card h4{margin:0 0 4px;font-size:.85rem;color:var(--muted);font-weight:600}
+  ul.plist{list-style:none;margin:0;padding:0;font-size:.85rem}
+  ul.plist li{padding:2px 0;border-bottom:1px dashed var(--line)}
+  .tag{font-size:.72rem;color:var(--muted)}
+  .tag.warn{color:var(--warn)}
+  #err{color:var(--err);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Diagramme de classes du vocabulaire <code id="prefix">artinq</code></h1>
+  <nav class="nav"><a href="../comparaison-vocabulaires/index.html">Vocabulaires</a> · <a href="../comparaison-templates/index.html">Modèles de ressources</a> · <a href="../analyse-evaluations/index.html">Évaluations</a> · <a href="../analyse-issues/index.html">Issues</a> · <a href="../analyse-enquetes/index.html">Enquêtes</a> · <b>Diagramme de classes</b></nav>
+  <p class="lead">Classes du <a id="vocLink" target="_blank" rel="noopener">vocabulaire Omeka S</a>. Les <a id="tplLink" target="_blank" rel="noopener">modèles de ressources</a> rattachent les propriétés à chaque classe. Les modèles disent qu'une propriété pointe vers une ressource, sans dire laquelle : la classe cible est relevée dans les items de la base. Données issues d'un instantané produit par <code>generer_diagramme.py</code>.</p>
+  <div id="log">Chargement…</div>
+  <div class="stats" id="stats"></div>
+</header>
+<main>
+  <div class="controls">
+    <select id="focus"><option value="">Toutes les classes</option></select>
+    <label><input type="checkbox" id="optAttr" checked> Attributs</label>
+    <label><input type="checkbox" id="optOther"> Propriétés d'autres vocabulaires (dcterms, foaf…)</label>
+    <label><input type="checkbox" id="optEmpty"> Classes sans modèle ni item</label>
+    <label><input type="checkbox" id="optGuess" checked> Relations déduites du nom</label>
+    <select id="dir"><option value="TB">Haut → bas</option><option value="LR">Gauche → droite</option></select>
+  </div>
+  <div class="legend">
+    <span><i class="ln"></i>déclarée dans un modèle et présente dans les données</span>
+    <span><i class="ln dash"></i>présente dans les données seulement</span>
+    <span><i class="ln dot"></i>déclarée dans un modèle, cible déduite du nom de la propriété</span>
+    <span>★ obligatoire dans au moins un modèle · (n/m) = utilisée dans n des m modèles de la classe</span>
+  </div>
+  <div class="zoom">
+    <button id="zIn" type="button" aria-label="Agrandir">+</button><button id="zOut" type="button" aria-label="Réduire">−</button><button id="zFit" type="button">Ajuster</button>
+    <button id="dlSvg" type="button">Télécharger le SVG</button><button id="dlMmd" type="button">Télécharger le source Mermaid</button>
+    <span class="muted" id="zLabel"></span>
+  </div>
+  <div id="err"></div>
+  <div id="canvas"></div>
+
+  <h2>Détail des classes</h2>
+  <p class="muted">Pour chaque classe : nombre d'items dans la base, modèles qui l'utilisent, attributs et relations. « via données » = propriété utilisée par des items sans figurer dans aucun modèle de la classe.</p>
+  <div class="card" id="details"></div>
+
+  <h2>Propriétés du vocabulaire jamais utilisées</h2>
+  <div class="card" id="unused"></div>
+
+  <h2>Modèles sans classe du vocabulaire</h2>
+  <div class="card scroll"><table id="orphans"></table></div>
+</main>
+<footer>Instantané généré le <span id="gen">—</span> — relancer <code>python3 generer_diagramme.py</code> dans ce dossier pour mettre à jour. Rendu : <a href="https://mermaid.js.org/syntax/classDiagram.html" target="_blank" rel="noopener">Mermaid</a>.</footer>
+
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const DT = d => d.startsWith("resource") ? "ressource" : d==="literal" ? "texte" : d==="uri" ? "URI" : d.startsWith("customvocab") ? "liste" : d.startsWith("numeric") ? "nombre" : d;
+let D, PREFIX, src = "", zoom = 1, renderId = 0;
+const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+mermaid.initialize({ startOnLoad:false, securityLevel:"strict", theme: dark ? "dark" : "neutral",
+  maxTextSize: 200000, maxEdges: 2000, classDiagram:{ useMaxWidth:false } });
+
+fetch("diagramme.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{ D=d; init(); })
+  .catch(e=>$("log").innerHTML=`<span class="err-msg">Impossible de lire diagramme.json : ${esc(e.message)} — lancer <code>python3 generer_diagramme.py</code>.</span>`);
+
+function init(){
+  PREFIX = D.vocab.prefix;
+  $("prefix").textContent = PREFIX;
+  $("vocLink").href = `${D.api}/vocabularies/${D.vocab.id}`;
+  $("tplLink").href = `${D.api}/resource_templates?pretty_print=1`;
+  $("gen").textContent = new Date(D.generated).toLocaleString("fr-FR");
+  const C = D.classes, rels = C.flatMap(c=>c.props.filter(p=>p.kind==="relation"));
+  $("stats").innerHTML = [
+    [C.length, "classes"], [D.vocab.properties, "propriétés du vocabulaire"],
+    [C.reduce((n,c)=>n+c.templates.length,0)+` / ${D.templatesTotal}`, "modèles rattachés à une classe"],
+    [C.filter(c=>!c.templates.length).length, "classes sans modèle"],
+    [C.filter(c=>!c.items).length, "classes sans item"],
+    [rels.length, "relations (classe → propriété)"],
+  ].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${esc(l)}</span></div>`).join("");
+  $("focus").innerHTML = `<option value="">Toutes les classes</option>` + C.map(c=>`<option value="${esc(c.local)}">${esc(c.label)}</option>`).join("");
+  ["focus","optAttr","optOther","optEmpty","optGuess","dir"].forEach(id=>$(id).onchange=draw);
+  $("zIn").onclick=()=>setZoom(zoom*1.25); $("zOut").onclick=()=>setZoom(zoom/1.25); $("zFit").onclick=()=>fit();
+  $("dlSvg").onclick=()=>download("diagramme-classes.svg", new XMLSerializer().serializeToString($("canvas").querySelector("svg")), "image/svg+xml");
+  $("dlMmd").onclick=()=>download("diagramme-classes.mmd", src, "text/plain");
+  $("log").textContent = "";
+  details(); draw();
+}
+
+// Nom court d'une propriété dans le diagramme : local si elle est du vocabulaire, préfixée sinon
+const short = t => t.startsWith(PREFIX+":") ? t.slice(PREFIX.length+1) : t;
+// Dans le source Mermaid, « : » sépare les libellés : le préfixe prend un deux-points de substitution
+const mshort = t => short(t).replace(":","∶");
+const localOf = t => t.split(":").pop();
+// Cible déduite du nom : aPourTache → Tache, evalueTerme → Terme, produitReponse → Reponse…
+function guessTarget(term, locals){
+  const l = localOf(term);
+  const m = locals.filter(c => l.toLowerCase().endsWith(c.toLowerCase())).sort((a,b)=>b.length-a.length)[0];
+  return m || null;
+}
+
+function model(){
+  const showEmpty=$("optEmpty").checked, other=$("optOther").checked, guess=$("optGuess").checked;
+  let classes = D.classes.filter(c => showEmpty || c.items || c.templates.length);
+  const locals = D.classes.map(c=>c.local), byTerm = Object.fromEntries(D.classes.map(c=>[c.term,c]));
+  const edges=[], attrs={}, extra=new Set();
+  for(const c of classes){
+    attrs[c.local]=[];
+    for(const p of c.props){
+      if(!other && p.vocab!==PREFIX) continue;
+      const card = p.maxPerItem>1 ? "*" : p.maxPerItem===1 ? "1" : "";
+      if(p.kind==="relation"){
+        const targets = Object.keys(p.targets);
+        if(targets.length){
+          for(const t of targets){
+            const tc = byTerm[t];
+            const name = tc ? tc.local : t.replace(/[^A-Za-z0-9_]/g,"_");
+            if(!tc) extra.add(JSON.stringify([name,t]));
+            edges.push({from:c.local,to:name,label:mshort(p.term),style:p.inTemplate?"solid":"dash",card,n:p.targets[t]});
+          }
+        } else {
+          const g = guess ? guessTarget(p.term, locals) : null;
+          if(g) edges.push({from:c.local,to:g,label:mshort(p.term),style:"dot",card:""});
+          else attrs[c.local].push(attrLine(c,p,"ressource ?"));
+        }
+      } else attrs[c.local].push(attrLine(c,p));
+    }
+  }
+  // Focus : la classe choisie et ses voisines
+  const f=$("focus").value;
+  let keep = new Set(classes.map(c=>c.local));
+  if(f){
+    keep = new Set([f]);
+    edges.forEach(e=>{ if(e.from===f) keep.add(e.to); if(e.to===f) keep.add(e.from); });
+  }
+  const E = edges.filter(e=>keep.has(e.from)&&keep.has(e.to) || (f ? (e.from===f||e.to===f) : keep.has(e.from)));
+  E.forEach(e=>{ keep.add(e.to); keep.add(e.from); });
+  return {classes: D.classes.filter(c=>keep.has(c.local)), edges:E, attrs, extra:[...extra].map(s=>JSON.parse(s)).filter(([n])=>keep.has(n)), focus:f};
+}
+function attrLine(c,p,type){
+  const n=c.templates.length;
+  const dts=Object.keys(p.dataTypes).map(DT);
+  const t = type || [...new Set(dts)].join("|") || (p.literalValues?"texte":"?");
+  const use = p.inTemplate ? (n>1?` (${p.templates.length}/${n})`:"") : " (via données)";
+  return `${p.required?"★":"+"}${mshort(p.term)} : ${t}${use}`;
+}
+// Mermaid n'accepte pas tous les caractères dans les membres
+const clean = s => String(s).replace(/[{}<>"`~]/g,"").replace(/\(/g,"❨").replace(/\)/g,"❩");
+
+async function draw(){
+  const m=model(), showAttr=$("optAttr").checked;
+  const lines=["classDiagram", `direction ${$("dir").value}`];
+  for(const c of m.classes){
+    const at = showAttr ? (m.attrs[c.local]||[]) : [];
+    if(at.length){
+      lines.push(`class ${c.local}["${clean(c.label)}"] {`);
+      at.forEach(a=>lines.push("  "+clean(a)));
+      lines.push("}");
+    } else lines.push(`class ${c.local}["${clean(c.label)}"]`);
+    if(!c.items) lines.push(`<<vide>> ${c.local}`);
+  }
+  for(const [n,t] of m.extra) lines.push(`class ${n}["${clean(t)}"]`, `<<externe>> ${n}`);
+  // Regroupe les arêtes identiques (même source, cible, style)
+  const seen=new Map();
+  for(const e of m.edges){
+    const k=`${e.from}|${e.to}|${e.style}`;
+    if(seen.has(k)) seen.get(k).labels.add(e.label+(e.card?` ${e.card}`:""));
+    else seen.set(k,{...e,labels:new Set([e.label+(e.card?` ${e.card}`:"")])});
+  }
+  for(const e of seen.values()){
+    const arrow = e.style==="solid" ? "-->" : "..>";
+    lines.push(`${e.from} ${arrow} ${e.to} : ${clean([...e.labels].join(", "))}`);
+  }
+  // Mermaid ne distingue que plein / pointillé : on marque les relations déduites par une classe CSS
+  src = lines.join("\n");
+  const id = "cd"+(++renderId);
+  try{
+    const {svg} = await mermaid.render(id, src);
+    $("canvas").innerHTML = svg; $("err").textContent="";
+    const el=$("canvas").querySelector("svg"); el.removeAttribute("style");
+    styleDotted(el, m.edges);
+    fit(0.6);
+  }catch(e){ $("err").textContent = "Erreur de rendu Mermaid : "+e.message; document.getElementById("d"+id)?.remove(); }
+}
+function styleDotted(svg, edges){
+  // Les arêtes Mermaid portent un id contenant source et cible : on rend en pointillé fin celles qui sont déduites
+  const dotted = new Set(edges.filter(e=>e.style==="dot").map(e=>`${e.from}_${e.to}`));
+  svg.querySelectorAll("path.relation, path[id*='id_']").forEach(p=>{
+    const m = (p.id||"").match(/^id_(.+?)_(.+?)_\d+$/);
+    if(m && dotted.has(`${m[1]}_${m[2]}`)) p.style.strokeDasharray="2 4";
+  });
+}
+function setZoom(z){
+  zoom=Math.max(.1,Math.min(4,z));
+  const svg=$("canvas").querySelector("svg"); if(!svg) return;
+  const vb=svg.viewBox.baseVal;
+  svg.style.width=(vb.width*zoom)+"px"; svg.style.maxWidth="none";
+  $("zLabel").textContent=Math.round(zoom*100)+" %";
+}
+// Ajuste à la largeur ; au premier affichage on ne descend pas sous « min » pour rester lisible
+function fit(min=0){
+  const svg=$("canvas").querySelector("svg"); if(!svg) return;
+  const vb=svg.viewBox.baseVal, w=$("canvas").clientWidth-24;
+  setZoom(Math.min(1, Math.max(min, w/vb.width)));
+}
+function download(name, text, type){
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+function details(){
+  const incoming={};
+  D.classes.forEach(c=>c.props.forEach(p=>Object.keys(p.targets).forEach(t=>{(incoming[t]=incoming[t]||[]).push(`${c.local}.${short(p.term)}`);})));
+  $("details").innerHTML = D.classes.map(c=>{
+    const att=c.props.filter(p=>p.kind==="attribute"), rel=c.props.filter(p=>p.kind==="relation");
+    const pl=p=>`<li title="${esc(p.comment||"")}"><code>${esc(p.term)}</code>${p.required?" ★":""} <span class="tag">${esc(p.altLabels[0]||p.label||"")}</span>
+      ${p.inTemplate?`<span class="tag">${p.templates.length}/${c.templates.length} modèle${c.templates.length>1?"s":""}</span>`:`<span class="tag warn">via données</span>`}
+      ${Object.keys(p.dataTypes).length?`<span class="tag">${esc([...new Set(Object.keys(p.dataTypes).map(DT))].join(", "))}</span>`:""}
+      ${Object.keys(p.targets).length?` → ${Object.entries(p.targets).map(([t,n])=>`<code>${esc(t)}</code> <span class="tag">${n}</span>`).join(", ")}`:p.kind==="relation"?` → <span class="tag warn">cible non observée</span>`:""}</li>`;
+    return `<div class="cls-card" id="c-${esc(c.local)}"><h3><code>${esc(c.term)}</code> — ${esc(c.label)}</h3>
+      <div class="muted" style="font-size:.88rem">${esc(c.comment||"")}</div>
+      <div style="font-size:.82rem;margin-top:4px">${c.items} item${c.items>1?"s":""} ·
+        ${c.templates.length?c.templates.map(t=>`<a href="${esc(D.api)}/resource_templates/${t.id}" target="_blank" rel="noopener">${esc(t.label)}</a>`).join(", "):`<span class="tag warn">aucun modèle</span>`}</div>
+      <div class="grid"><div><h4>Attributs (${att.length})</h4><ul class="plist">${att.map(pl).join("")||"<li class='muted'>—</li>"}</ul></div>
+      <div><h4>Relations sortantes (${rel.length})</h4><ul class="plist">${rel.map(pl).join("")||"<li class='muted'>—</li>"}</ul></div>
+      <div><h4>Relations entrantes (${(incoming[c.term]||[]).length})</h4><ul class="plist">${(incoming[c.term]||[]).map(s=>`<li><code>${esc(s)}</code></li>`).join("")||"<li class='muted'>—</li>"}</ul></div></div></div>`;
+  }).join("");
+  $("unused").innerHTML = D.unusedProperties.length ? `<ul class="plist">${D.unusedProperties.map(p=>`<li><code>${esc(p.term)}</code> — ${esc(p.label)} <span class="tag">${esc(p.comment||"")}</span></li>`).join("")}</ul>` : `<p class="muted">Toutes les propriétés sont utilisées.</p>`;
+  $("orphans").innerHTML = `<thead><tr><th>Modèle</th><th>Classe</th><th>Propriétés</th></tr></thead><tbody>`+
+    D.orphanTemplates.map(t=>`<tr><td><a href="${esc(D.api)}/resource_templates/${t.id}" target="_blank" rel="noopener">${esc(t.label)}</a></td><td>${t.class?`<code>${esc(t.class)}</code>`:`<span class="tag warn">aucune</span>`}</td><td class="num">${t.props}</td></tr>`).join("")+"</tbody>";
+}
+</script>
+</body>
+</html>

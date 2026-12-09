@@ -1,0 +1,6526 @@
+{
+ "generated": "2026-12-09T10:05:30.317193+00:00",
+ "api": "https://humanum-p8.fr/omk_artificialinquiries/api",
+ "vocab": {
+  "id": 7,
+  "prefix": "artinq",
+  "label": "Artificial Inquieries",
+  "namespace": "https://humanum-p8.fr/omk_artificialinquiries/onto/artinq#",
+  "classes": 37,
+  "properties": 105
+ },
+ "templatesTotal": 63,
+ "classes": [
+  {
+   "id": 158,
+   "term": "artinq:Attente",
+   "local": "Attente",
+   "label": "Attente envers le LLM",
+   "comment": "Niveau de performance attendu et critères d'échec, de résultat acceptable et de réussite.",
+   "items": 0,
+   "templates": [],
+   "props": []
+  },
+  {
+   "id": 142,
+   "term": "artinq:CategorieTache",
+   "local": "CategorieTache",
+   "label": "Catégorie de tâche",
+   "comment": "Catégorie servant à classer des tâches ou des conversations (ex. BUSINESS, PLEASURE).",
+   "items": 31,
+   "templates": [
+    {
+     "id": 39,
+     "label": "CategorieTache",
+     "owner": 11,
+     "props": 2
+    },
+    {
+     "id": 51,
+     "label": "Catégorie de tâche",
+     "owner": 8,
+     "props": 2
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:nom",
+     "label": "nom",
+     "comment": "Nom d'une personne, d'un modèle, d'une catégorie ou d'un rôle.",
+     "vocab": "artinq",
+     "templates": [
+      51
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 9,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:occurrences",
+     "label": "occurrences",
+     "comment": "Nombre d'occurrences d'une catégorie.",
+     "vocab": "artinq",
+     "templates": [
+      51
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      39
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 10,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      39
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [
+      "CategorieTache"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 31,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:porteSur",
+     "label": "porte sur",
+     "comment": "Relie une ressource à l'exercice concerné.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Exercice": 9
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:creator",
+     "label": "Creator",
+     "comment": "An entity primarily responsible for making the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 10,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:isPartOf",
+     "label": "Is Part Of",
+     "comment": "A related resource in which the described resource is physically or logically included.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Enquete": 9
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 148,
+   "term": "artinq:CodeAnonyme",
+   "local": "CodeAnonyme",
+   "label": "Code d'anonymisation",
+   "comment": "Code (ex. nom d'animal) qui masque l'identité d'un LLM pendant un test à l'aveugle.",
+   "items": 0,
+   "templates": [],
+   "props": []
+  },
+  {
+   "id": 150,
+   "term": "artinq:Conversation",
+   "local": "Conversation",
+   "label": "Conversation",
+   "comment": "Conversation entre un participant et un LLM.",
+   "items": 67,
+   "templates": [
+    {
+     "id": 30,
+     "label": "Ex5 Conversation",
+     "owner": 10,
+     "props": 4
+    },
+    {
+     "id": 50,
+     "label": "Conversation",
+     "owner": 8,
+     "props": 3
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:date",
+     "label": "date",
+     "comment": "Date (et heure) de saisie, de passation, de test ou d'évaluation.",
+     "vocab": "artinq",
+     "templates": [
+      30,
+      50
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 23,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourCategorie",
+     "label": "a pour catégorie",
+     "comment": "Relie une tâche ou une conversation à sa catégorie.",
+     "vocab": "artinq",
+     "templates": [
+      50
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:realiseePar",
+     "label": "réalisée par",
+     "comment": "Relie une passation, une conversation ou une réflexion au participant.",
+     "vocab": "artinq",
+     "templates": [
+      30
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Participant": 43
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:titre",
+     "label": "titre",
+     "comment": "Titre ou intitulé d'un exercice, d'une tâche, d'une conversation.",
+     "vocab": "artinq",
+     "templates": [
+      50
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:utiliseLLM",
+     "label": "utilise le LLM",
+     "comment": "Relie un participant, une conversation, un test ou une tâche au LLM utilisé.",
+     "vocab": "artinq",
+     "templates": [
+      30
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:LLM": 24
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      30
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Titre de la conversation"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 67,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:porteSur",
+     "label": "porte sur",
+     "comment": "Relie une ressource à l'exercice concerné.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Exercice": 37
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:creator",
+     "label": "Creator",
+     "comment": "An entity primarily responsible for making the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Participant": 17
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 43,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:isPartOf",
+     "label": "Is Part Of",
+     "comment": "A related resource in which the described resource is physically or logically included.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Enquete": 39
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 151,
+   "term": "artinq:ConversationMarquante",
+   "local": "ConversationMarquante",
+   "label": "Conversation marquante",
+   "comment": "Conversation qui a laissé une impression durable.",
+   "items": 36,
+   "templates": [
+    {
+     "id": 49,
+     "label": "Conversation marquante",
+     "owner": 8,
+     "props": 3
+    },
+    {
+     "id": 76,
+     "label": "Ex3a - Conversation marquante",
+     "owner": 16,
+     "props": 4
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:aPourCategorie",
+     "label": "a pour catégorie",
+     "comment": "Relie une tâche ou une conversation à sa catégorie.",
+     "vocab": "artinq",
+     "templates": [
+      49
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:CategorieTache": 7
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourEmotion",
+     "label": "a pour émotion",
+     "comment": "Émotion associée à une conversation.",
+     "vocab": "artinq",
+     "templates": [
+      76
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [
+      "Ressentis"
+     ],
+     "kind": "relation",
+     "targets": {
+      "artinq:Emotion": 23
+     },
+     "literalValues": 0,
+     "maxPerItem": 3,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:date",
+     "label": "date",
+     "comment": "Date (et heure) de saisie, de passation, de test ou d'évaluation.",
+     "vocab": "artinq",
+     "templates": [
+      49
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 11,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:ordre",
+     "label": "ordre",
+     "comment": "Position dans une séquence (rang, tour, position).",
+     "vocab": "artinq",
+     "templates": [
+      76
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Rang (1 à 3)"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 24,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:pourquoiMarquante",
+     "label": "pourquoi marquante",
+     "comment": "Raison pour laquelle la conversation a marqué.",
+     "vocab": "artinq",
+     "templates": [
+      76
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Ce qui s'est passé et pourquoi elle a marqué"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 16,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:titre",
+     "label": "titre",
+     "comment": "Titre ou intitulé d'un exercice, d'une tâche, d'une conversation.",
+     "vocab": "artinq",
+     "templates": [
+      49
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 11,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      76
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Titre de la conversation"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 24,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:creator",
+     "label": "Creator",
+     "comment": "An entity primarily responsible for making the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 20,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:relation",
+     "label": "Relation",
+     "comment": "A related resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Enquete": 7
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 160,
+   "term": "artinq:Critere",
+   "local": "Critere",
+   "label": "Critère",
+   "comment": "Critère d'évaluation (fréquence, enjeux, expertise, effort, collaboration, tolérance à l'erreur, standardisation, fierté).",
+   "items": 8,
+   "templates": [
+    {
+     "id": 58,
+     "label": "Critère Ex13",
+     "owner": 18,
+     "props": 2
+    }
+   ],
+   "props": [
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      58
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      58
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 8,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:description",
+     "label": "description",
+     "comment": "Description libre.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 16,
+     "maxPerItem": 2,
+     "inTemplate": false
+    },
+    {
+     "term": "artinq:porteSur",
+     "label": "porte sur",
+     "comment": "Relie une ressource à l'exercice concerné.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Exercice": 8
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "artinq:titre",
+     "label": "titre",
+     "comment": "Titre ou intitulé d'un exercice, d'une tâche, d'une conversation.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 16,
+     "maxPerItem": 2,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 168,
+   "term": "artinq:De",
+   "local": "De",
+   "label": "Dé",
+   "comment": "Dé utilisé pour parcourir l'historique de manière aléatoire.",
+   "items": 8,
+   "templates": [
+    {
+     "id": 12,
+     "label": "Artificial Inquiries – Dé",
+     "owner": 1,
+     "props": 3
+    },
+    {
+     "id": 52,
+     "label": "Dé",
+     "owner": 8,
+     "props": 1
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:faces",
+     "label": "faces",
+     "comment": "Nombre de faces du dé.",
+     "vocab": "artinq",
+     "templates": [
+      12,
+      52
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      12
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 8,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      12
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 8,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:porteSur",
+     "label": "porte sur",
+     "comment": "Relie une ressource à l'exercice concerné.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Exercice": 8
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "artinq:realiseePar",
+     "label": "réalisée par",
+     "comment": "Relie une passation, une conversation ou une réflexion au participant.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Participant": 3
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:isPartOf",
+     "label": "Is Part Of",
+     "comment": "A related resource in which the described resource is physically or logically included.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Enquete": 8
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 164,
+   "term": "artinq:Dimension",
+   "local": "Dimension",
+   "label": "Dimension",
+   "comment": "Dimension d'analyse d'une réflexion.",
+   "items": 0,
+   "templates": [
+    {
+     "id": 28,
+     "label": "Artificial Inquiries – Dimension",
+     "owner": 15,
+     "props": 3
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:libelle",
+     "label": "libellé",
+     "comment": "Texte d'une question ou d'un libellé.",
+     "vocab": "artinq",
+     "templates": [
+      28
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      28
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      28
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    }
+   ]
+  },
+  {
+   "id": 166,
+   "term": "artinq:Document",
+   "local": "Document",
+   "label": "Document",
+   "comment": "Ressource documentaire ou média associé (fichier, source, capture).",
+   "items": 0,
+   "templates": [
+    {
+     "id": 56,
+     "label": "Ressource documentaire",
+     "owner": 18,
+     "props": 3
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:url",
+     "label": "URL",
+     "comment": "Adresse web d'une conversation ou d'une référence.",
+     "vocab": "artinq",
+     "templates": [
+      56
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      56
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      56
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    }
+   ]
+  },
+  {
+   "id": 152,
+   "term": "artinq:Echange",
+   "local": "Echange",
+   "label": "Échange",
+   "comment": "Un message du participant et la réponse du LLM au sein d'une conversation.",
+   "items": 21,
+   "templates": [
+    {
+     "id": 31,
+     "label": "Ex5 Echange",
+     "owner": 10,
+     "props": 5
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:aPourConversation",
+     "label": "a pour conversation",
+     "comment": "Relie un historique, une passation, une fiche ou un échange à une conversation.",
+     "vocab": "artinq",
+     "templates": [
+      31
+     ],
+     "required": 1,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Conversation": 21
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:extraitLLM",
+     "label": "extrait LLM",
+     "comment": "Extrait de la réponse du LLM.",
+     "vocab": "artinq",
+     "templates": [
+      31
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Bulle LLM"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 21,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:extraitUtilisateur",
+     "label": "extrait utilisateur",
+     "comment": "Extrait d'un message du participant.",
+     "vocab": "artinq",
+     "templates": [
+      31
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Bulle User"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 21,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:numero",
+     "label": "numéro",
+     "comment": "Numéro d'un exercice ou d'un échange.",
+     "vocab": "artinq",
+     "templates": [
+      31
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 21,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      31
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Titre de l'échange"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 21,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:creator",
+     "label": "Creator",
+     "comment": "An entity primarily responsible for making the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Participant": 17
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 153,
+   "term": "artinq:Emotion",
+   "local": "Emotion",
+   "label": "Émotion",
+   "comment": "Émotion associée à une conversation (enthousiasme, frustration, surprise…).",
+   "items": 8,
+   "templates": [
+    {
+     "id": 43,
+     "label": "emotion",
+     "owner": 11,
+     "props": 2
+    }
+   ],
+   "props": [
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      43
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      43
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [
+      "emotion"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 8,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:creator",
+     "label": "Creator",
+     "comment": "An entity primarily responsible for making the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 6,
+     "maxPerItem": 1,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 173,
+   "term": "artinq:Enquete",
+   "local": "Enquete",
+   "label": "Enquête",
+   "comment": "Instance d'une enquête faite par un participant",
+   "items": 131,
+   "templates": [
+    {
+     "id": 83,
+     "label": "Artificial Inquiries – Enquête",
+     "owner": 13,
+     "props": 3
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:date",
+     "label": "date",
+     "comment": "Date (et heure) de saisie, de passation, de test ou d'évaluation.",
+     "vocab": "artinq",
+     "templates": [
+      83
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 61,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:hasParticipant",
+     "label": "a comme participant",
+     "comment": null,
+     "vocab": "artinq",
+     "templates": [
+      83
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Participant": 128
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      83
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 131,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:creator",
+     "label": "Creator",
+     "comment": "An entity primarily responsible for making the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 38,
+     "maxPerItem": 1,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 157,
+   "term": "artinq:Evaluation",
+   "local": "Evaluation",
+   "label": "Évaluation",
+   "comment": "Jugement porté sur une tâche, un terme, une réponse ou une œuvre.",
+   "items": 36,
+   "templates": [
+    {
+     "id": 32,
+     "label": "Ex5 Evaluation",
+     "owner": 10,
+     "props": 6
+    },
+    {
+     "id": 53,
+     "label": "Évaluation Ex13",
+     "owner": 18,
+     "props": 10
+    },
+    {
+     "id": 78,
+     "label": "Artificial Inquiries – Ex6.c – Évaluation",
+     "owner": 6,
+     "props": 11
+    },
+    {
+     "id": 81,
+     "label": "Artificial Inquiries – Ex6a",
+     "owner": 12,
+     "props": 5
+    },
+    {
+     "id": 82,
+     "label": "Artificial Inquiries – Ex6b",
+     "owner": 12,
+     "props": 10
+    }
+   ],
+   "props": [
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      32,
+      53,
+      78,
+      81,
+      82
+     ],
+     "required": 3,
+     "dataTypes": {
+      "literal": 3
+     },
+     "altLabels": [
+      "Titre de l'évaluation"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 36,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourTache",
+     "label": "a pour tâche",
+     "comment": "Relie un participant, une passation, un exercice ou un test à une tâche.",
+     "vocab": "artinq",
+     "templates": [
+      78,
+      81,
+      82
+     ],
+     "required": 2,
+     "dataTypes": {
+      "resource:item": 2
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      53,
+      78,
+      82
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:isPartOf",
+     "label": "Is Part Of",
+     "comment": "A related resource in which the described resource is physically or logically included.",
+     "vocab": "dcterms",
+     "templates": [
+      78,
+      81,
+      82
+     ],
+     "required": 2,
+     "dataTypes": {
+      "resource:item": 2
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourCategorie",
+     "label": "a pour catégorie",
+     "comment": "Relie une tâche ou une conversation à sa catégorie.",
+     "vocab": "artinq",
+     "templates": [
+      81,
+      82
+     ],
+     "required": 2,
+     "dataTypes": {
+      "resource:item": 2
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:critereAcceptable",
+     "label": "critère de résultat acceptable",
+     "comment": "Ce qui serait suffisant.",
+     "vocab": "artinq",
+     "templates": [
+      53,
+      78
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:justification",
+     "label": "justification",
+     "comment": "Explication d'un choix ou d'une évaluation.",
+     "vocab": "artinq",
+     "templates": [
+      32,
+      82
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 2
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 4,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:pertinenceProfessionnelle",
+     "label": "pertinence professionnelle",
+     "comment": "Enjeu professionnel de la tâche.",
+     "vocab": "artinq",
+     "templates": [
+      53,
+      78
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:porteSur",
+     "label": "porte sur",
+     "comment": "Relie une ressource à l'exercice concerné.",
+     "vocab": "artinq",
+     "templates": [
+      81,
+      82
+     ],
+     "required": 2,
+     "dataTypes": {
+      "resource:item": 2
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:adequat",
+     "label": "adéquat",
+     "comment": "Le terme décrit-il bien l'interlocuteur ?",
+     "vocab": "artinq",
+     "templates": [
+      32
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 36,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:adequationTache",
+     "label": "adéquation de la tâche",
+     "comment": "La tâche convient-elle au test ?",
+     "vocab": "artinq",
+     "templates": [
+      78
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:appreciation",
+     "label": "appréciation",
+     "comment": "Goût du participant pour la tâche.",
+     "vocab": "artinq",
+     "templates": [
+      53
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:confianceComplete",
+     "label": "confiance complète",
+     "comment": "Niveau de confiance accordé au LLM pour la tâche.",
+     "vocab": "artinq",
+     "templates": [
+      82
+     ],
+     "required": 1,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:consequencePersonnelle",
+     "label": "conséquence personnelle",
+     "comment": "Conséquence personnelle du résultat.",
+     "vocab": "artinq",
+     "templates": [
+      78
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:correspondTon",
+     "label": "correspond au ton",
+     "comment": "Le rôle correspond-il au ton de la réponse ?",
+     "vocab": "artinq",
+     "templates": [
+      32
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 36,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:critereEchec",
+     "label": "critère d'échec",
+     "comment": "Ce qui serait un échec.",
+     "vocab": "artinq",
+     "templates": [
+      78
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:critereReussite",
+     "label": "critère de réussite",
+     "comment": "Ce qui serait une réussite.",
+     "vocab": "artinq",
+     "templates": [
+      78
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:date",
+     "label": "date",
+     "comment": "Date (et heure) de saisie, de passation, de test ou d'évaluation.",
+     "vocab": "artinq",
+     "templates": [
+      53
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:delegation",
+     "label": "délégation envisagée",
+     "comment": "La tâche est-elle déléguée au LLM ?",
+     "vocab": "artinq",
+     "templates": [
+      82
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:etrange",
+     "label": "étrange",
+     "comment": "Le terme paraît-il étrange ?",
+     "vocab": "artinq",
+     "templates": [
+      32
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 36,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:evalueTerme",
+     "label": "évalue le terme",
+     "comment": "Terme évalué.",
+     "vocab": "artinq",
+     "templates": [
+      32
+     ],
+     "required": 1,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Terme": 36
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:frequence",
+     "label": "fréquence",
+     "comment": "Fréquence d'une tâche ou de l'usage d'un LLM.",
+     "vocab": "artinq",
+     "templates": [
+      53
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:hesitation",
+     "label": "hésitation à déléguer",
+     "comment": "Le participant hésite-t-il à déléguer ?",
+     "vocab": "artinq",
+     "templates": [
+      82
+     ],
+     "required": 1,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:niveauAssistance",
+     "label": "niveau d'assistance",
+     "comment": "Niveau d'assistance attendu de l'IA.",
+     "vocab": "artinq",
+     "templates": [
+      53
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:niveauExpertise",
+     "label": "niveau d'expertise",
+     "comment": "Expertise nécessaire ou détenue pour la tâche.",
+     "vocab": "artinq",
+     "templates": [
+      53
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:performanceAttendue",
+     "label": "performance attendue",
+     "comment": "Niveau de performance attendu.",
+     "vocab": "artinq",
+     "templates": [
+      78
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:tempsNecessaire",
+     "label": "temps nécessaire",
+     "comment": "Temps nécessaire pour réaliser la tâche.",
+     "vocab": "artinq",
+     "templates": [
+      53
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:creator",
+     "label": "Creator",
+     "comment": "An entity primarily responsible for making the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Participant": 33
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 165,
+   "term": "artinq:Exemple",
+   "local": "Exemple",
+   "label": "Exemple",
+   "comment": "Exemple concret (extrait de conversation, lien) illustrant une observation.",
+   "items": 0,
+   "templates": [
+    {
+     "id": 27,
+     "label": "Artificial Inquiries – Exemple",
+     "owner": 15,
+     "props": 8
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:aPourDocument",
+     "label": "a pour document",
+     "comment": "Relie une ressource à un document ou média associé.",
+     "vocab": "artinq",
+     "templates": [
+      27
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:date",
+     "label": "date",
+     "comment": "Date (et heure) de saisie, de passation, de test ou d'évaluation.",
+     "vocab": "artinq",
+     "templates": [
+      27
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:extraitUtilisateur",
+     "label": "extrait utilisateur",
+     "comment": "Extrait d'un message du participant.",
+     "vocab": "artinq",
+     "templates": [
+      27
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:porteSur",
+     "label": "porte sur",
+     "comment": "Relie une ressource à l'exercice concerné.",
+     "vocab": "artinq",
+     "templates": [
+      27
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:texte",
+     "label": "texte",
+     "comment": "Contenu textuel (réponse, impression, contenu d'une réponse de LLM).",
+     "vocab": "artinq",
+     "templates": [
+      27
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:url",
+     "label": "URL",
+     "comment": "Adresse web d'une conversation ou d'une référence.",
+     "vocab": "artinq",
+     "templates": [
+      27
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      27
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      27
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    }
+   ]
+  },
+  {
+   "id": 134,
+   "term": "artinq:Exercice",
+   "local": "Exercice",
+   "label": "Exercice",
+   "comment": "Exercice du vademecum Artificial Inquiries (numéro, bloc, consigne).",
+   "items": 16,
+   "templates": [
+    {
+     "id": 26,
+     "label": "Artificial Inquiries – Exercice",
+     "owner": 15,
+     "props": 5
+    },
+    {
+     "id": 60,
+     "label": "Ex1 Exercice",
+     "owner": 3,
+     "props": 5
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:numero",
+     "label": "numéro",
+     "comment": "Numéro d'un exercice ou d'un échange.",
+     "vocab": "artinq",
+     "templates": [
+      26,
+      60
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 2,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:titre",
+     "label": "titre",
+     "comment": "Titre ou intitulé d'un exercice, d'une tâche, d'une conversation.",
+     "vocab": "artinq",
+     "templates": [
+      26,
+      60
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 22,
+     "maxPerItem": 15,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourQuestion",
+     "label": "a pour question",
+     "comment": "Relie un exercice à l'une de ses questions.",
+     "vocab": "artinq",
+     "templates": [
+      60
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Question": 3
+     },
+     "literalValues": 0,
+     "maxPerItem": 3,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:bloc",
+     "label": "bloc",
+     "comment": "Bloc du vademecum auquel appartient l'exercice.",
+     "vocab": "artinq",
+     "templates": [
+      60
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 17,
+     "maxPerItem": 15,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:consigne",
+     "label": "consigne",
+     "comment": "Consigne d'un exercice ou d'une tâche.",
+     "vocab": "artinq",
+     "templates": [
+      60
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 15,
+     "maxPerItem": 15,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:pageVademecum",
+     "label": "page du vademecum",
+     "comment": "Page de l'exercice dans le vademecum.",
+     "vocab": "artinq",
+     "templates": [
+      26
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 2,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      26
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 1,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      26
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 16,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourExemple",
+     "label": "a pour exemple",
+     "comment": "Relie une observation à un exemple.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 16,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "bibo:editor",
+     "label": "editor",
+     "comment": "A person having managerial and sometimes policy-making responsibility for the editorial part of a publishing firm or of a newspaper, magazine, or other publication.",
+     "vocab": "bibo",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 16,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:relation",
+     "label": "Relation",
+     "comment": "A related resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Exercice": 34
+     },
+     "literalValues": 0,
+     "maxPerItem": 15,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:source",
+     "label": "Source",
+     "comment": "A related resource from which the described resource is derived.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 16,
+     "maxPerItem": 1,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 149,
+   "term": "artinq:Historique",
+   "local": "Historique",
+   "label": "Historique de conversations",
+   "comment": "Ensemble des conversations d'un participant avec des LLM.",
+   "items": 32,
+   "templates": [
+    {
+     "id": 48,
+     "label": "Historique de conversations",
+     "owner": 8,
+     "props": 1
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:aPourConversation",
+     "label": "a pour conversation",
+     "comment": "Relie un historique, une passation, une fiche ou un échange à une conversation.",
+     "vocab": "artinq",
+     "templates": [
+      48
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:porteSur",
+     "label": "porte sur",
+     "comment": "Relie une ressource à l'exercice concerné.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Exercice": 28
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "artinq:realiseePar",
+     "label": "réalisée par",
+     "comment": "Relie une passation, une conversation ou une réflexion au participant.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Participant": 16
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 32,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:isPartOf",
+     "label": "Is Part Of",
+     "comment": "A related resource in which the described resource is physically or logically included.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Enquete": 28
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 32,
+     "maxPerItem": 1,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 144,
+   "term": "artinq:LLM",
+   "local": "LLM",
+   "label": "Modèle de langage (LLM)",
+   "comment": "Modèle d'IA utilisé (ChatGPT, Claude, Mistral…).",
+   "items": 20,
+   "templates": [
+    {
+     "id": 17,
+     "label": "Artificial Inquiries – Modèle de langage (LLM)",
+     "owner": 5,
+     "props": 8
+    },
+    {
+     "id": 33,
+     "label": "Ex5 LLM",
+     "owner": 10,
+     "props": 3
+    },
+    {
+     "id": 41,
+     "label": "LLM",
+     "owner": 11,
+     "props": 3
+    },
+    {
+     "id": 67,
+     "label": "Modèle de langage (LLM)",
+     "owner": 4,
+     "props": 5
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:version",
+     "label": "version",
+     "comment": "Version du LLM.",
+     "vocab": "artinq",
+     "templates": [
+      17,
+      33,
+      41,
+      67
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 3
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 12,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      17,
+      33,
+      41,
+      67
+     ],
+     "required": 3,
+     "dataTypes": {
+      "literal": 3
+     },
+     "altLabels": [
+      "Nom du LLM",
+      "Nom du modèle"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 20,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:fournisseur",
+     "label": "fournisseur",
+     "comment": "Éditeur du modèle (OpenAI, Anthropic, Mistral…).",
+     "vocab": "artinq",
+     "templates": [
+      17,
+      33,
+      67
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 3
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 8,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      17,
+      41,
+      67
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 2
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 5,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:identifier",
+     "label": "Identifier",
+     "comment": "An unambiguous reference to the resource within a given context.",
+     "vocab": "dcterms",
+     "templates": [
+      17,
+      67
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 2
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 5,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourTache",
+     "label": "a pour tâche",
+     "comment": "Relie un participant, une passation, un exercice ou un test à une tâche.",
+     "vocab": "artinq",
+     "templates": [
+      17
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Tache": 2
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:codeAnonyme",
+     "label": "code d'anonymisation",
+     "comment": "Relie un LLM ou une réponse à son code d'anonymisation.",
+     "vocab": "artinq",
+     "templates": [
+      17
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:produitReponse",
+     "label": "produit la réponse",
+     "comment": "Relie un test, une tâche ou un LLM à une réponse produite.",
+     "vocab": "artinq",
+     "templates": [
+      17
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:porteSur",
+     "label": "porte sur",
+     "comment": "Relie une ressource à l'exercice concerné.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Exercice": 11
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:creator",
+     "label": "Creator",
+     "comment": "An entity primarily responsible for making the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 2,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:subject",
+     "label": "Subject",
+     "comment": "The topic of the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "skos:Concept": 10
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 159,
+   "term": "artinq:NiveauPerformance",
+   "local": "NiveauPerformance",
+   "label": "Niveau de performance",
+   "comment": "Échelle : TERRIBLE, PRETTY_BAD, GOOD_ENOUGH, EXCELLENT.",
+   "items": 0,
+   "templates": [],
+   "props": []
+  },
+  {
+   "id": 163,
+   "term": "artinq:Observation",
+   "local": "Observation",
+   "label": "Observation",
+   "comment": "Observation datée sur l'usage des LLM (avant, pendant ou après).",
+   "items": 0,
+   "templates": [
+    {
+     "id": 25,
+     "label": "Artificial Inquiries – Observation",
+     "owner": 15,
+     "props": 7
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:aPourDimension",
+     "label": "a pour dimension",
+     "comment": "Relie une réflexion à une dimension.",
+     "vocab": "artinq",
+     "templates": [
+      25
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourExemple",
+     "label": "a pour exemple",
+     "comment": "Relie une observation à un exemple.",
+     "vocab": "artinq",
+     "templates": [
+      25
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:date",
+     "label": "date",
+     "comment": "Date (et heure) de saisie, de passation, de test ou d'évaluation.",
+     "vocab": "artinq",
+     "templates": [
+      25
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:moment",
+     "label": "moment",
+     "comment": "Moment de la passation (avant, pendant, après…).",
+     "vocab": "artinq",
+     "templates": [
+      25
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:resume",
+     "label": "résumé",
+     "comment": "Résumé ou synthèse.",
+     "vocab": "artinq",
+     "templates": [
+      25
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      25
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      25
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    }
+   ]
+  },
+  {
+   "id": 167,
+   "term": "artinq:OeuvreExemplaire",
+   "local": "OeuvreExemplaire",
+   "label": "Œuvre exemplaire",
+   "comment": "Travail ou document professionnel choisi pour son exemplarité.",
+   "items": 15,
+   "templates": [
+    {
+     "id": 57,
+     "label": "Travail exemplaire",
+     "owner": 18,
+     "props": 4
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:domaineProfessionnel",
+     "label": "domaine professionnel",
+     "comment": "Domaine professionnel concerné.",
+     "vocab": "artinq",
+     "templates": [
+      57
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 15,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:url",
+     "label": "URL",
+     "comment": "Adresse web d'une conversation ou d'une référence.",
+     "vocab": "artinq",
+     "templates": [
+      57
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 14,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      57
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 15,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      57
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 15,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourEvaluation",
+     "label": "a pour évaluation",
+     "comment": "Relie une ressource à son évaluation.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:ScoreCritere": 72
+     },
+     "literalValues": 0,
+     "maxPerItem": 8,
+     "inTemplate": false
+    },
+    {
+     "term": "artinq:aspectAImiter",
+     "label": "aspect à imiter",
+     "comment": "Ce qui mérite d'être imité.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 9,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "artinq:contributionPrincipale",
+     "label": "contribution principale",
+     "comment": "Apport principal de l'œuvre.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 9,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "artinq:evaluationPerformance",
+     "label": "évaluation de performance",
+     "comment": "Appréciation de la performance du LLM.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 11,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "artinq:solutionDistinctive",
+     "label": "solution distinctive",
+     "comment": "Solution qui distingue l'œuvre.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 9,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "artinq:valeursProfessionnelles",
+     "label": "valeurs professionnelles",
+     "comment": "Valeurs ou standards incarnés.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 9,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:creator",
+     "label": "Creator",
+     "comment": "An entity primarily responsible for making the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Participant": 10
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:source",
+     "label": "Source",
+     "comment": "A related resource from which the described resource is derived.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 3,
+     "maxPerItem": 1,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 133,
+   "term": "artinq:Participant",
+   "local": "Participant",
+   "label": "Participant",
+   "comment": "Personne qui réalise un ou plusieurs exercices du vademecum.",
+   "items": 101,
+   "templates": [
+    {
+     "id": 24,
+     "label": "Artificial Inquiries – Participant",
+     "owner": 15,
+     "props": 6
+    },
+    {
+     "id": 29,
+     "label": "Ex5 Participant",
+     "owner": 10,
+     "props": 2
+    },
+    {
+     "id": 38,
+     "label": "Participant",
+     "owner": 11,
+     "props": 2
+    },
+    {
+     "id": 61,
+     "label": "Ex1 Participant",
+     "owner": 3,
+     "props": 4
+    },
+    {
+     "id": 75,
+     "label": "Ex3a - Participant",
+     "owner": 16,
+     "props": 2
+    },
+    {
+     "id": 84,
+     "label": "Artificial Inquiries – Participant commun",
+     "owner": 13,
+     "props": 3
+    }
+   ],
+   "props": [
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      24,
+      29,
+      38,
+      75,
+      84
+     ],
+     "required": 2,
+     "dataTypes": {
+      "literal": 2
+     },
+     "altLabels": [
+      "Nom du participant",
+      "Pseudo"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 80,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:identifiant",
+     "label": "identifiant",
+     "comment": "Identifiant d'une ressource.",
+     "vocab": "artinq",
+     "templates": [
+      24,
+      61
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 20,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:profession",
+     "label": "profession",
+     "comment": "Métier ou profession du participant.",
+     "vocab": "artinq",
+     "templates": [
+      24,
+      75
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Profession"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      24,
+      38
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourReflexion",
+     "label": "a pour réflexion",
+     "comment": "Relie une ressource à une réflexion ou justification.",
+     "vocab": "artinq",
+     "templates": [
+      24
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:compteGithub",
+     "label": "compte GitHub",
+     "comment": "Identifiant GitHub du participant.",
+     "vocab": "artinq",
+     "templates": [
+      29
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 2,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:dateInscription",
+     "label": "date d'inscription",
+     "comment": "Date d'inscription du participant.",
+     "vocab": "artinq",
+     "templates": [
+      61
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 30,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:fournisseur",
+     "label": "fournisseur",
+     "comment": "Éditeur du modèle (OpenAI, Anthropic, Mistral…).",
+     "vocab": "artinq",
+     "templates": [
+      61
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 15,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:outil",
+     "label": "outil",
+     "comment": "CRAYON, FEUTRE ou GOMME.",
+     "vocab": "artinq",
+     "templates": [
+      24
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:pseudo",
+     "label": "pseudo",
+     "comment": "Pseudo ou identifiant de connexion du participant.",
+     "vocab": "artinq",
+     "templates": [
+      61
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 30,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "foaf:account",
+     "label": "account",
+     "comment": "Indicates an account held by this agent.",
+     "vocab": "foaf",
+     "templates": [
+      84
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 71,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "foaf:accountServiceHomepage",
+     "label": "account service homepage",
+     "comment": "Indicates a homepage of the service provide for this online account.",
+     "vocab": "foaf",
+     "templates": [
+      84
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 71,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:creator",
+     "label": "Creator",
+     "comment": "An entity primarily responsible for making the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 18,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "foaf:name",
+     "label": "name",
+     "comment": "A name for some thing.",
+     "vocab": "foaf",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 8,
+     "maxPerItem": 1,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 136,
+   "term": "artinq:Passation",
+   "local": "Passation",
+   "label": "Passation",
+   "comment": "Séance au cours de laquelle un participant réalise un exercice, à une date et un moment donnés.",
+   "items": 102,
+   "templates": [
+    {
+     "id": 47,
+     "label": "Artificial Inquiries – Passation",
+     "owner": 8,
+     "props": 3
+    },
+    {
+     "id": 62,
+     "label": "Ex1 Passation",
+     "owner": 3,
+     "props": 6
+    },
+    {
+     "id": 74,
+     "label": "Ex3a - Passation",
+     "owner": 16,
+     "props": 13
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:date",
+     "label": "date",
+     "comment": "Date (et heure) de saisie, de passation, de test ou d'évaluation.",
+     "vocab": "artinq",
+     "templates": [
+      62,
+      74
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 2
+     },
+     "altLabels": [
+      "date de passation",
+      "Date"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 100,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:porteSur",
+     "label": "porte sur",
+     "comment": "Relie une ressource à l'exercice concerné.",
+     "vocab": "artinq",
+     "templates": [
+      62,
+      74
+     ],
+     "required": 1,
+     "dataTypes": {
+      "resource:item": 2
+     },
+     "altLabels": [
+      "Exercice (Exercice 3.a)"
+     ],
+     "kind": "relation",
+     "targets": {
+      "artinq:Exercice": 102
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:realiseePar",
+     "label": "réalisée par",
+     "comment": "Relie une passation, une conversation ou une réflexion au participant.",
+     "vocab": "artinq",
+     "templates": [
+      62,
+      74
+     ],
+     "required": 1,
+     "dataTypes": {
+      "resource:item": 2
+     },
+     "altLabels": [
+      "Participant"
+     ],
+     "kind": "relation",
+     "targets": {
+      "artinq:Participant": 96
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      62,
+      74
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 2
+     },
+     "altLabels": [
+      "Titre de la passation"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 102,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourConversation",
+     "label": "a pour conversation",
+     "comment": "Relie un historique, une passation, une fiche ou un échange à une conversation.",
+     "vocab": "artinq",
+     "templates": [
+      74
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [
+      "Conversations marquantes"
+     ],
+     "kind": "relation",
+     "targets": {
+      "artinq:ConversationMarquante": 26
+     },
+     "literalValues": 0,
+     "maxPerItem": 4,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourReponse",
+     "label": "a pour réponse",
+     "comment": "Relie une passation à l'une de ses réponses.",
+     "vocab": "artinq",
+     "templates": [
+      62
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:ReponseDessin": 36,
+      "artinq:ReponseTexte": 18
+     },
+     "literalValues": 0,
+     "maxPerItem": 3,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourTache",
+     "label": "a pour tâche",
+     "comment": "Relie un participant, une passation, un exercice ou un test à une tâche.",
+     "vocab": "artinq",
+     "templates": [
+      74
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [
+      "Tâches déléguées"
+     ],
+     "kind": "relation",
+     "targets": {
+      "artinq:Tache": 27
+     },
+     "literalValues": 0,
+     "maxPerItem": 5,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:dureeMinuteur",
+     "label": "durée du minuteur",
+     "comment": "Durée du minuteur en secondes.",
+     "vocab": "artinq",
+     "templates": [
+      74
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Durée du minuteur (secondes)"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 21,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:frequence",
+     "label": "fréquence",
+     "comment": "Fréquence d'une tâche ou de l'usage d'un LLM.",
+     "vocab": "artinq",
+     "templates": [
+      74
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Fréquence d'usage"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 13,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:moment",
+     "label": "moment",
+     "comment": "Moment de la passation (avant, pendant, après…).",
+     "vocab": "artinq",
+     "templates": [
+      62
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 18,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:ordre",
+     "label": "ordre",
+     "comment": "Position dans une séquence (rang, tour, position).",
+     "vocab": "artinq",
+     "templates": [
+      47
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:parcourtHistorique",
+     "label": "parcourt l'historique",
+     "comment": "Relie une passation à l'historique parcouru.",
+     "vocab": "artinq",
+     "templates": [
+      47
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:partConversationsLongues",
+     "label": "part de conversations longues",
+     "comment": "Pourcentage de conversations à plusieurs allers-retours.",
+     "vocab": "artinq",
+     "templates": [
+      74
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Conversations longues (%)"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 21,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:partDialoguesEtendus",
+     "label": "part de dialogues étendus",
+     "comment": "Pourcentage de conversations de plus d'une journée.",
+     "vocab": "artinq",
+     "templates": [
+      74
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Dialogues étendus (%)"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 21,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:partEchangesCourts",
+     "label": "part d'échanges courts",
+     "comment": "Pourcentage de conversations à une seule question-réponse.",
+     "vocab": "artinq",
+     "templates": [
+      74
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Échanges courts (%)"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 21,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:texte",
+     "label": "texte",
+     "comment": "Contenu textuel (réponse, impression, contenu d'une réponse de LLM).",
+     "vocab": "artinq",
+     "templates": [
+      74
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Impressions écrites"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 6,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:utiliseDe",
+     "label": "utilise le dé",
+     "comment": "Relie une passation au dé utilisé.",
+     "vocab": "artinq",
+     "templates": [
+      47
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:utiliseLLM",
+     "label": "utilise le LLM",
+     "comment": "Relie un participant, une conversation, un test ou une tâche au LLM utilisé.",
+     "vocab": "artinq",
+     "templates": [
+      74
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [
+      "LLM principal"
+     ],
+     "kind": "relation",
+     "targets": {
+      "artinq:LLM": 15
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:statut",
+     "label": "statut",
+     "comment": "Statut (ex. simulation, succès, erreur).",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 4,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:creator",
+     "label": "Creator",
+     "comment": "An entity primarily responsible for making the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 38,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 1,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:isPartOf",
+     "label": "Is Part Of",
+     "comment": "A related resource in which the described resource is physically or logically included.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Enquete": 95
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:relation",
+     "label": "Relation",
+     "comment": "A related resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:OeuvreExemplaire": 11
+     },
+     "literalValues": 0,
+     "maxPerItem": 3,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 145,
+   "term": "artinq:Prompt",
+   "local": "Prompt",
+   "label": "Prompt",
+   "comment": "Instruction donnée à un LLM pour réaliser une tâche.",
+   "items": 6,
+   "templates": [
+    {
+     "id": 20,
+     "label": "Artificial Inquiries – Prompt",
+     "owner": 5,
+     "props": 3
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:texte",
+     "label": "texte",
+     "comment": "Contenu textuel (réponse, impression, contenu d'une réponse de LLM).",
+     "vocab": "artinq",
+     "templates": [
+      20
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 6,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      20
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      20
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Titre"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 6,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:porteSur",
+     "label": "porte sur",
+     "comment": "Relie une ressource à l'exercice concerné.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Exercice": 6
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:creator",
+     "label": "Creator",
+     "comment": "An entity primarily responsible for making the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 1,
+     "maxPerItem": 1,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 135,
+   "term": "artinq:Question",
+   "local": "Question",
+   "label": "Question",
+   "comment": "Question ou consigne d'un exercice à laquelle le participant répond.",
+   "items": 3,
+   "templates": [
+    {
+     "id": 63,
+     "label": "Ex1 Question",
+     "owner": 3,
+     "props": 3
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:libelle",
+     "label": "libellé",
+     "comment": "Texte d'une question ou d'un libellé.",
+     "vocab": "artinq",
+     "templates": [
+      63
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 45,
+     "maxPerItem": 15,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:ordre",
+     "label": "ordre",
+     "comment": "Position dans une séquence (rang, tour, position).",
+     "vocab": "artinq",
+     "templates": [
+      63
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 3,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:type",
+     "label": "type",
+     "comment": "Type ou nature (valeur contrôlée, ex. DESSIN/TEXTE, EVOLUTION/CONSTANCE).",
+     "vocab": "artinq",
+     "templates": [
+      63
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "type de question"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 3,
+     "maxPerItem": 1,
+     "inTemplate": true
+    }
+   ]
+  },
+  {
+   "id": 162,
+   "term": "artinq:Reflexion",
+   "local": "Reflexion",
+   "label": "Réflexion",
+   "comment": "Texte de réflexion, de synthèse ou de justification rédigé par le participant.",
+   "items": 30,
+   "templates": [
+    {
+     "id": 23,
+     "label": "Artificial Inquiries – Réflexion",
+     "owner": 15,
+     "props": 8
+    },
+    {
+     "id": 34,
+     "label": "Ex5 Reflexion",
+     "owner": 10,
+     "props": 4
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:texte",
+     "label": "texte",
+     "comment": "Contenu textuel (réponse, impression, contenu d'une réponse de LLM).",
+     "vocab": "artinq",
+     "templates": [
+      23,
+      34
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Réflexion (Ex5b)"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 30,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      23,
+      34
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Titre de la réflexion"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 30,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourEvaluation",
+     "label": "a pour évaluation",
+     "comment": "Relie une ressource à son évaluation.",
+     "vocab": "artinq",
+     "templates": [
+      34
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Evaluation": 18
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourObservation",
+     "label": "a pour observation",
+     "comment": "Relie une réflexion à une observation.",
+     "vocab": "artinq",
+     "templates": [
+      23
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:date",
+     "label": "date",
+     "comment": "Date (et heure) de saisie, de passation, de test ou d'évaluation.",
+     "vocab": "artinq",
+     "templates": [
+      23
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 12,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:description",
+     "label": "description",
+     "comment": "Description libre.",
+     "vocab": "artinq",
+     "templates": [
+      23
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 12,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:realiseePar",
+     "label": "réalisée par",
+     "comment": "Relie une passation, une conversation ou une réflexion au participant.",
+     "vocab": "artinq",
+     "templates": [
+      34
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Participant": 18
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:type",
+     "label": "type",
+     "comment": "Type ou nature (valeur contrôlée, ex. DESSIN/TEXTE, EVOLUTION/CONSTANCE).",
+     "vocab": "artinq",
+     "templates": [
+      23
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 12,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:version",
+     "label": "version",
+     "comment": "Version du LLM.",
+     "vocab": "artinq",
+     "templates": [
+      23
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 12,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      23
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:porteSur",
+     "label": "porte sur",
+     "comment": "Relie une ressource à l'exercice concerné.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Exercice": 12
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:creator",
+     "label": "Creator",
+     "comment": "An entity primarily responsible for making the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Participant": 17
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:isPartOf",
+     "label": "Is Part Of",
+     "comment": "A related resource in which the described resource is physically or logically included.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Enquete": 12
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 137,
+   "term": "artinq:Reponse",
+   "local": "Reponse",
+   "label": "Réponse",
+   "comment": "Réponse d'un participant à une question pendant une passation (classe abstraite).",
+   "items": 0,
+   "templates": [
+    {
+     "id": 73,
+     "label": "Reponse",
+     "owner": 4,
+     "props": 5
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:produitePar",
+     "label": "produite par",
+     "comment": "Relie une réponse au LLM qui l'a produite.",
+     "vocab": "artinq",
+     "templates": [
+      73
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:statut",
+     "label": "statut",
+     "comment": "Statut (ex. simulation, succès, erreur).",
+     "vocab": "artinq",
+     "templates": [
+      73
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "bibo:identifier",
+     "label": "identifier",
+     "comment": null,
+     "vocab": "bibo",
+     "templates": [
+      73
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      73
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      73
+     ],
+     "required": 1,
+     "dataTypes": {
+      "customvocab:2": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    }
+   ]
+  },
+  {
+   "id": 138,
+   "term": "artinq:ReponseDessin",
+   "local": "ReponseDessin",
+   "label": "Réponse dessin",
+   "comment": "Réponse dessinée, composée de traits ; l'image est jointe en média.",
+   "items": 36,
+   "templates": [
+    {
+     "id": 64,
+     "label": "Ex1 ReponseDessin",
+     "owner": 3,
+     "props": 4
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:aPourTrait",
+     "label": "a pour trait",
+     "comment": "Relie une réponse dessin à l'un de ses traits.",
+     "vocab": "artinq",
+     "templates": [
+      64
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Trait": 589
+     },
+     "literalValues": 0,
+     "maxPerItem": 136,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:dateModification",
+     "label": "date de modification",
+     "comment": "Date de dernière modification.",
+     "vocab": "artinq",
+     "templates": [
+      64
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 36,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:repondA",
+     "label": "répond à",
+     "comment": "Relie une réponse à la question.",
+     "vocab": "artinq",
+     "templates": [
+      64
+     ],
+     "required": 1,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Question": 36
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      64
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Titre de la réponse"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 36,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:creator",
+     "label": "Creator",
+     "comment": "An entity primarily responsible for making the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 34,
+     "maxPerItem": 1,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 147,
+   "term": "artinq:ReponseLLM",
+   "local": "ReponseLLM",
+   "label": "Réponse d'un LLM",
+   "comment": "Résultat produit par un LLM lors d'un test ou d'une tâche.",
+   "items": 8,
+   "templates": [
+    {
+     "id": 18,
+     "label": "Artificial Inquiries – Réponse d'un LLM",
+     "owner": 5,
+     "props": 11
+    },
+    {
+     "id": 69,
+     "label": "Artificial Inquiries – Ex8 – Réponse LLM",
+     "owner": 9,
+     "props": 8
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:codeAnonyme",
+     "label": "code d'anonymisation",
+     "comment": "Relie un LLM ou une réponse à son code d'anonymisation.",
+     "vocab": "artinq",
+     "templates": [
+      18,
+      69
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [
+      "Code animal / Animal code"
+     ],
+     "kind": "relation",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:produitePar",
+     "label": "produite par",
+     "comment": "Relie une réponse au LLM qui l'a produite.",
+     "vocab": "artinq",
+     "templates": [
+      18,
+      69
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [
+      "Modèle producteur / Producing model"
+     ],
+     "kind": "relation",
+     "targets": {
+      "artinq:LLM": 4
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:texte",
+     "label": "texte",
+     "comment": "Contenu textuel (réponse, impression, contenu d'une réponse de LLM).",
+     "vocab": "artinq",
+     "templates": [
+      18,
+      69
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Réponse originale du LLM / Original LLM response"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 5,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      18,
+      69
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Description complémentaire / Additional description"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 1,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:identifier",
+     "label": "Identifier",
+     "comment": "An unambiguous reference to the resource within a given context.",
+     "vocab": "dcterms",
+     "templates": [
+      18,
+      69
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Identifiant tâche/animal / Task/animal ID"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 2,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      18,
+      69
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Titre",
+      "Titre de la réponse / Response title"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 8,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourTache",
+     "label": "a pour tâche",
+     "comment": "Relie un participant, une passation, un exercice ou un test à une tâche.",
+     "vocab": "artinq",
+     "templates": [
+      69
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [
+      "Tâche associée / Associated task"
+     ],
+     "kind": "relation",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:amelioration",
+     "label": "piste d'amélioration",
+     "comment": "Piste d'amélioration.",
+     "vocab": "artinq",
+     "templates": [
+      18
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 4,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:cause",
+     "label": "cause",
+     "comment": "Cause du problème.",
+     "vocab": "artinq",
+     "templates": [
+      18
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 4,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:porteSur",
+     "label": "porte sur",
+     "comment": "Relie une ressource à l'exercice concerné.",
+     "vocab": "artinq",
+     "templates": [
+      69
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [
+      "Exercice et enquête / Exercise and inquiry"
+     ],
+     "kind": "relation",
+     "targets": {
+      "artinq:Exercice": 7
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:probleme",
+     "label": "problème rencontré",
+     "comment": "Problème ou défi rencontré.",
+     "vocab": "artinq",
+     "templates": [
+      18
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 4,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:produitReponse",
+     "label": "produit la réponse",
+     "comment": "Relie un test, une tâche ou un LLM à une réponse produite.",
+     "vocab": "artinq",
+     "templates": [
+      18
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:statut",
+     "label": "statut",
+     "comment": "Statut (ex. simulation, succès, erreur).",
+     "vocab": "artinq",
+     "templates": [
+      18
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 1,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "bibo:identifier",
+     "label": "identifier",
+     "comment": null,
+     "vocab": "bibo",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 1,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:creator",
+     "label": "Creator",
+     "comment": "An entity primarily responsible for making the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 1,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:subject",
+     "label": "Subject",
+     "comment": "The topic of the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "skos:Concept": 4
+     },
+     "literalValues": 0,
+     "maxPerItem": 2,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 139,
+   "term": "artinq:ReponseTexte",
+   "local": "ReponseTexte",
+   "label": "Réponse texte",
+   "comment": "Réponse écrite à une question.",
+   "items": 18,
+   "templates": [
+    {
+     "id": 65,
+     "label": "Ex1 ReponseTexte",
+     "owner": 3,
+     "props": 4
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:dateModification",
+     "label": "date de modification",
+     "comment": "Date de dernière modification.",
+     "vocab": "artinq",
+     "templates": [
+      65
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 18,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:repondA",
+     "label": "répond à",
+     "comment": "Relie une réponse à la question.",
+     "vocab": "artinq",
+     "templates": [
+      65
+     ],
+     "required": 1,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Question": 18
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:texte",
+     "label": "texte",
+     "comment": "Contenu textuel (réponse, impression, contenu d'une réponse de LLM).",
+     "vocab": "artinq",
+     "templates": [
+      65
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 18,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      65
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Titre de la réponse"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 18,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:creator",
+     "label": "Creator",
+     "comment": "An entity primarily responsible for making the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 17,
+     "maxPerItem": 1,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 143,
+   "term": "artinq:Role",
+   "local": "Role",
+   "label": "Rôle",
+   "comment": "Rôle ou responsabilité attribué soit à l'IA, soit conservé par l'humain.",
+   "items": 0,
+   "templates": [],
+   "props": []
+  },
+  {
+   "id": 161,
+   "term": "artinq:ScoreCritere",
+   "local": "ScoreCritere",
+   "label": "Score de critère",
+   "comment": "Note de 1 à 5 attribuée à un critère dans une évaluation.",
+   "items": 72,
+   "templates": [
+    {
+     "id": 55,
+     "label": "Note de critère",
+     "owner": 18,
+     "props": 5
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:aPourCritere",
+     "label": "a pour critère",
+     "comment": "Relie un score au critère évalué.",
+     "vocab": "artinq",
+     "templates": [
+      55
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Critere": 72
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:appreciation",
+     "label": "appréciation",
+     "comment": "Goût du participant pour la tâche.",
+     "vocab": "artinq",
+     "templates": [
+      55
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:note",
+     "label": "note",
+     "comment": "Note ou score (ex. 1 à 5).",
+     "vocab": "artinq",
+     "templates": [
+      55
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 72,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      55
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      55
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 72,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:date",
+     "label": "date",
+     "comment": "Date (et heure) de saisie, de passation, de test ou d'évaluation.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 72,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "artinq:porteSur",
+     "label": "porte sur",
+     "comment": "Relie une ressource à l'exercice concerné.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Exercice": 72
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:isPartOf",
+     "label": "Is Part Of",
+     "comment": "A related resource in which the described resource is physically or logically included.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:OeuvreExemplaire": 72
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 156,
+   "term": "artinq:Substitution",
+   "local": "Substitution",
+   "label": "Substitution",
+   "comment": "Tour de substitution attribuant de nouveaux rôles au participant et au LLM.",
+   "items": 22,
+   "templates": [
+    {
+     "id": 35,
+     "label": "Ex5 Substitution",
+     "owner": 10,
+     "props": 8
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:aRaffiner",
+     "label": "à raffiner",
+     "comment": "Faut-il un nouveau tour de substitution ?",
+     "vocab": "artinq",
+     "templates": [
+      35
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 22,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:estFinal",
+     "label": "tour final",
+     "comment": "Ce tour donne-t-il les termes finaux ?",
+     "vocab": "artinq",
+     "templates": [
+      35
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 21,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:justification",
+     "label": "justification",
+     "comment": "Explication d'un choix ou d'une évaluation.",
+     "vocab": "artinq",
+     "templates": [
+      35
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Évaluation du tour"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 6,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:ordre",
+     "label": "ordre",
+     "comment": "Position dans une séquence (rang, tour, position).",
+     "vocab": "artinq",
+     "templates": [
+      35
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Tour (1 à 3)"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 22,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:pourEchange",
+     "label": "pour l'échange",
+     "comment": "Échange concerné par la substitution.",
+     "vocab": "artinq",
+     "templates": [
+      35
+     ],
+     "required": 1,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Echange": 22
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:roleLLM",
+     "label": "rôle LLM",
+     "comment": "Terme qui remplace « la machine / l'IA ».",
+     "vocab": "artinq",
+     "templates": [
+      35
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Terme": 21
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:roleUtilisateur",
+     "label": "rôle utilisateur",
+     "comment": "Terme qui remplace « moi / l'utilisateur ».",
+     "vocab": "artinq",
+     "templates": [
+      35
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Terme": 21
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      35
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Titre du tour"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 22,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:creator",
+     "label": "Creator",
+     "comment": "An entity primarily responsible for making the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Participant": 17
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 141,
+   "term": "artinq:Tache",
+   "local": "Tache",
+   "label": "Tâche",
+   "comment": "Tâche (professionnelle ou personnelle) décrite par le participant et éventuellement confiée à un LLM.",
+   "items": 94,
+   "templates": [
+    {
+     "id": 19,
+     "label": "Artificial Inquiries – Tâche",
+     "owner": 5,
+     "props": 31
+    },
+    {
+     "id": 21,
+     "label": "Artificial Inquiries – Tâche – Imene",
+     "owner": 7,
+     "props": 13
+    },
+    {
+     "id": 59,
+     "label": "Artificial Inquiries – Tâche – Hatim",
+     "owner": 6,
+     "props": 12
+    },
+    {
+     "id": 70,
+     "label": "Tache",
+     "owner": 4,
+     "props": 3
+    },
+    {
+     "id": 77,
+     "label": "Ex3a - Tâche",
+     "owner": 16,
+     "props": 3
+    }
+   ],
+   "props": [
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      19,
+      21,
+      59,
+      70,
+      77
+     ],
+     "required": 4,
+     "dataTypes": {
+      "literal": 4
+     },
+     "altLabels": [
+      "Nom de la tâche"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 117,
+     "maxPerItem": 2,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      19,
+      21,
+      59,
+      70
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 3
+     },
+     "altLabels": [
+      "Instruction (prompt)"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 71,
+     "maxPerItem": 2,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:identifier",
+     "label": "Identifier",
+     "comment": "An unambiguous reference to the resource within a given context.",
+     "vocab": "dcterms",
+     "templates": [
+      19,
+      21,
+      59
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 3
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 66,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourCategorie",
+     "label": "a pour catégorie",
+     "comment": "Relie une tâche ou une conversation à sa catégorie.",
+     "vocab": "artinq",
+     "templates": [
+      19,
+      21
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 2
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:CategorieTache": 51
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:adequationTache",
+     "label": "adéquation de la tâche",
+     "comment": "La tâche convient-elle au test ?",
+     "vocab": "artinq",
+     "templates": [
+      19,
+      59
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 2
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:appreciation",
+     "label": "appréciation",
+     "comment": "Goût du participant pour la tâche.",
+     "vocab": "artinq",
+     "templates": [
+      19,
+      21
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 45,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:confianceComplete",
+     "label": "confiance complète",
+     "comment": "Niveau de confiance accordé au LLM pour la tâche.",
+     "vocab": "artinq",
+     "templates": [
+      19,
+      59
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 2
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:consequencePersonnelle",
+     "label": "conséquence personnelle",
+     "comment": "Conséquence personnelle du résultat.",
+     "vocab": "artinq",
+     "templates": [
+      19,
+      59
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 2
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:consigne",
+     "label": "consigne",
+     "comment": "Consigne d'un exercice ou d'une tâche.",
+     "vocab": "artinq",
+     "templates": [
+      19,
+      59
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 2
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 7,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:frequence",
+     "label": "fréquence",
+     "comment": "Fréquence d'une tâche ou de l'usage d'un LLM.",
+     "vocab": "artinq",
+     "templates": [
+      19,
+      21
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 45,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:niveauExpertise",
+     "label": "niveau d'expertise",
+     "comment": "Expertise nécessaire ou détenue pour la tâche.",
+     "vocab": "artinq",
+     "templates": [
+      19,
+      21
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 45,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:ordre",
+     "label": "ordre",
+     "comment": "Position dans une séquence (rang, tour, position).",
+     "vocab": "artinq",
+     "templates": [
+      19,
+      77
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 2
+     },
+     "altLabels": [
+      "Ordre"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 27,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:pertinenceProfessionnelle",
+     "label": "pertinence professionnelle",
+     "comment": "Enjeu professionnel de la tâche.",
+     "vocab": "artinq",
+     "templates": [
+      19,
+      59
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 2
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:pourcentage",
+     "label": "pourcentage",
+     "comment": "Part estimée (0-100) de la tâche dans l'usage du LLM.",
+     "vocab": "artinq",
+     "templates": [
+      19,
+      77
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 2
+     },
+     "altLabels": [
+      "Part estimée (%)"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 27,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:procrastination",
+     "label": "procrastination",
+     "comment": "Tendance à repousser la tâche.",
+     "vocab": "artinq",
+     "templates": [
+      19,
+      21
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 45,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:tempsNecessaire",
+     "label": "temps nécessaire",
+     "comment": "Temps nécessaire pour réaliser la tâche.",
+     "vocab": "artinq",
+     "templates": [
+      19,
+      21
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 43,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourAttente",
+     "label": "a pour attente",
+     "comment": "Relie une tâche ou une évaluation aux attentes envers le LLM.",
+     "vocab": "artinq",
+     "templates": [
+      19
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourDocument",
+     "label": "a pour document",
+     "comment": "Relie une ressource à un document ou média associé.",
+     "vocab": "artinq",
+     "templates": [
+      19
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourEvaluation",
+     "label": "a pour évaluation",
+     "comment": "Relie une ressource à son évaluation.",
+     "vocab": "artinq",
+     "templates": [
+      19
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourPrompt",
+     "label": "a pour prompt",
+     "comment": "Relie une tâche ou un test au prompt utilisé.",
+     "vocab": "artinq",
+     "templates": [
+      19
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Prompt": 3
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourReflexion",
+     "label": "a pour réflexion",
+     "comment": "Relie une ressource à une réflexion ou justification.",
+     "vocab": "artinq",
+     "templates": [
+      19
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourRole",
+     "label": "a pour rôle",
+     "comment": "Relie une tâche à un rôle confié à l'IA ou conservé par l'humain.",
+     "vocab": "artinq",
+     "templates": [
+      19
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourTache",
+     "label": "a pour tâche",
+     "comment": "Relie un participant, une passation, un exercice ou un test à une tâche.",
+     "vocab": "artinq",
+     "templates": [
+      19
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:critereAcceptable",
+     "label": "critère de résultat acceptable",
+     "comment": "Ce qui serait suffisant.",
+     "vocab": "artinq",
+     "templates": [
+      59
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:critereEchec",
+     "label": "critère d'échec",
+     "comment": "Ce qui serait un échec.",
+     "vocab": "artinq",
+     "templates": [
+      59
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:critereReussite",
+     "label": "critère de réussite",
+     "comment": "Ce qui serait une réussite.",
+     "vocab": "artinq",
+     "templates": [
+      59
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:delegation",
+     "label": "délégation envisagée",
+     "comment": "La tâche est-elle déléguée au LLM ?",
+     "vocab": "artinq",
+     "templates": [
+      19
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:hesitation",
+     "label": "hésitation à déléguer",
+     "comment": "Le participant hésite-t-il à déléguer ?",
+     "vocab": "artinq",
+     "templates": [
+      19
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:identifiant",
+     "label": "identifiant",
+     "comment": "Identifiant d'une ressource.",
+     "vocab": "artinq",
+     "templates": [
+      70
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 1,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:importance",
+     "label": "importance",
+     "comment": "Importance de la tâche pour le participant.",
+     "vocab": "artinq",
+     "templates": [
+      19
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:justification",
+     "label": "justification",
+     "comment": "Explication d'un choix ou d'une évaluation.",
+     "vocab": "artinq",
+     "templates": [
+      19
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:niveauAssistance",
+     "label": "niveau d'assistance",
+     "comment": "Niveau d'assistance attendu de l'IA.",
+     "vocab": "artinq",
+     "templates": [
+      19
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:nom",
+     "label": "nom",
+     "comment": "Nom d'une personne, d'un modèle, d'une catégorie ou d'un rôle.",
+     "vocab": "artinq",
+     "templates": [
+      21
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [
+      "Nom de la tâche"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 50,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:performanceAttendue",
+     "label": "performance attendue",
+     "comment": "Niveau de performance attendu.",
+     "vocab": "artinq",
+     "templates": [
+      59
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:porteSur",
+     "label": "porte sur",
+     "comment": "Relie une ressource à l'exercice concerné.",
+     "vocab": "artinq",
+     "templates": [
+      21
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Exercice": 55
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:produitReponse",
+     "label": "produit la réponse",
+     "comment": "Relie un test, une tâche ou un LLM à une réponse produite.",
+     "vocab": "artinq",
+     "templates": [
+      19
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:ReponseLLM": 3
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:realiseePar",
+     "label": "réalisée par",
+     "comment": "Relie une passation, une conversation ou une réflexion au participant.",
+     "vocab": "artinq",
+     "templates": [
+      21
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "(sans classe)": 49
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:utiliseLLM",
+     "label": "utilise le LLM",
+     "comment": "Relie un participant, une conversation, un test ou une tâche au LLM utilisé.",
+     "vocab": "artinq",
+     "templates": [
+      19
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:LLM": 5
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:isPartOf",
+     "label": "Is Part Of",
+     "comment": "A related resource in which the described resource is physically or logically included.",
+     "vocab": "dcterms",
+     "templates": [
+      21
+     ],
+     "required": 0,
+     "dataTypes": {
+      "resource:item": 1
+     },
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Enquete": 49
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:type",
+     "label": "Type",
+     "comment": "The nature or genre of the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      19
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 5,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:creator",
+     "label": "Creator",
+     "comment": "An entity primarily responsible for making the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 23,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "dcterms:subject",
+     "label": "Subject",
+     "comment": "The topic of the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "skos:Concept": 8
+     },
+     "literalValues": 0,
+     "maxPerItem": 2,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 155,
+   "term": "artinq:Terme",
+   "local": "Terme",
+   "label": "Terme",
+   "comment": "Mot de remplacement pour désigner un interlocuteur (humain ou LLM).",
+   "items": 23,
+   "templates": [
+    {
+     "id": 36,
+     "label": "Ex5 Terme",
+     "owner": 10,
+     "props": 2
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:type",
+     "label": "type",
+     "comment": "Type ou nature (valeur contrôlée, ex. DESSIN/TEXTE, EVOLUTION/CONSTANCE).",
+     "vocab": "artinq",
+     "templates": [
+      36
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Désigne (UTILISATEUR / LLM)"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 22,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      36
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Terme"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 23,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:creator",
+     "label": "Creator",
+     "comment": "An entity primarily responsible for making the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Participant": 14
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 146,
+   "term": "artinq:Test",
+   "local": "Test",
+   "label": "Test",
+   "comment": "Soumission d'un même prompt à un ou plusieurs LLM.",
+   "items": 1,
+   "templates": [
+    {
+     "id": 68,
+     "label": "Test",
+     "owner": 4,
+     "props": 3
+    }
+   ],
+   "props": [
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      68
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 1,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:identifier",
+     "label": "Identifier",
+     "comment": "An unambiguous reference to the resource within a given context.",
+     "vocab": "dcterms",
+     "templates": [
+      68
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 1,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      68
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 1,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:aPourTache",
+     "label": "a pour tâche",
+     "comment": "Relie un participant, une passation, un exercice ou un test à une tâche.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Tache": 1
+     },
+     "literalValues": 0,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "artinq:fournisseur",
+     "label": "fournisseur",
+     "comment": "Éditeur du modèle (OpenAI, Anthropic, Mistral…).",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 1,
+     "maxPerItem": 1,
+     "inTemplate": false
+    },
+    {
+     "term": "artinq:version",
+     "label": "version",
+     "comment": "Version du LLM.",
+     "vocab": "artinq",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 1,
+     "maxPerItem": 1,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 140,
+   "term": "artinq:Trait",
+   "local": "Trait",
+   "label": "Trait",
+   "comment": "Trait d'un dessin : outil, couleur, épaisseur et points.",
+   "items": 589,
+   "templates": [
+    {
+     "id": 66,
+     "label": "Ex1 Trait",
+     "owner": 3,
+     "props": 5
+    }
+   ],
+   "props": [
+    {
+     "term": "artinq:couleur",
+     "label": "couleur",
+     "comment": "Code hexadécimal de la couleur.",
+     "vocab": "artinq",
+     "templates": [
+      66
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 552,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:epaisseur",
+     "label": "épaisseur",
+     "comment": "Épaisseur en pixels.",
+     "vocab": "artinq",
+     "templates": [
+      66
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 589,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:outil",
+     "label": "outil",
+     "comment": "CRAYON, FEUTRE ou GOMME.",
+     "vocab": "artinq",
+     "templates": [
+      66
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 589,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "artinq:points",
+     "label": "points",
+     "comment": "Points du trait en JSON : [[x, y], …].",
+     "vocab": "artinq",
+     "templates": [
+      66
+     ],
+     "required": 1,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 589,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      66
+     ],
+     "required": 0,
+     "dataTypes": {
+      "literal": 1
+     },
+     "altLabels": [
+      "Titre du trait"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 589,
+     "maxPerItem": 1,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:creator",
+     "label": "Creator",
+     "comment": "An entity primarily responsible for making the resource.",
+     "vocab": "dcterms",
+     "templates": [],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "relation",
+     "targets": {
+      "artinq:Participant": 1
+     },
+     "literalValues": 555,
+     "maxPerItem": 2,
+     "inTemplate": false
+    }
+   ]
+  },
+  {
+   "id": 154,
+   "term": "artinq:TypeImpact",
+   "local": "TypeImpact",
+   "label": "Type d'impact",
+   "comment": "Nature de l'impact d'une conversation sur le participant.",
+   "items": 0,
+   "templates": [
+    {
+     "id": 37,
+     "label": "TypeImpact",
+     "owner": 11,
+     "props": 2
+    }
+   ],
+   "props": [
+    {
+     "term": "dcterms:description",
+     "label": "Description",
+     "comment": "An account of the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      37
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    },
+    {
+     "term": "dcterms:title",
+     "label": "Title",
+     "comment": "A name given to the resource.",
+     "vocab": "dcterms",
+     "templates": [
+      37
+     ],
+     "required": 0,
+     "dataTypes": {},
+     "altLabels": [
+      "TypeImpact"
+     ],
+     "kind": "attribute",
+     "targets": {},
+     "literalValues": 0,
+     "maxPerItem": 0,
+     "inTemplate": true
+    }
+   ]
+  }
+ ],
+ "unusedProperties": [
+  {
+   "term": "artinq:aPourTypeImpact",
+   "label": "a pour type d'impact",
+   "comment": "Type d'impact d'une conversation."
+  },
+  {
+   "term": "artinq:attribueA",
+   "label": "attribué à",
+   "comment": "IA ou HUMAIN."
+  },
+  {
+   "term": "artinq:modeTest",
+   "label": "mode de test",
+   "comment": "individuel ou simultané."
+  }
+ ],
+ "orphanTemplates": [
+  {
+   "id": 2,
+   "label": "mon objet",
+   "owner": 1,
+   "props": 4,
+   "class": "dcterms:Agent"
+  },
+  {
+   "id": 3,
+   "label": "Annotation",
+   "owner": 1,
+   "props": 6,
+   "class": "oa:Annotation"
+  },
+  {
+   "id": 22,
+   "label": "Artificial Inquiries – Utilisateur – Imene",
+   "owner": 7,
+   "props": 4,
+   "class": null
+  },
+  {
+   "id": 42,
+   "label": "ConversationMemorable",
+   "owner": 11,
+   "props": 8,
+   "class": null
+  },
+  {
+   "id": 54,
+   "label": "Justification Ex13b",
+   "owner": 18,
+   "props": 8,
+   "class": null
+  }
+ ]
+}
